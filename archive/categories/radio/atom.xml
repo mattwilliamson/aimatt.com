@@ -47,7 +47,7 @@
 
 <p>I thought this would be the final version. I have a bunch of DIP ATmega328 chips, so I decided to solder one up <a href="http://en.wikipedia.org/wiki/Point-to-point_construction">deadbug</a>-style. It worked great and was much smaller than an Arduino Nano, but looked like... well, a dead bug! It just kinda hung there inline with the wires and there wasn't really a nice way to keep it attached to the frame besides a rubber band. I also globbed it with hot glue to strengthen the connections and prevent shorts.</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/deadbug.jpg" alt="Deadbug" /></p>
+<p><img src="https://aimatt.com/archive/images/posts/ppm-receiver/deadbug.jpg" alt="Deadbug" /></p>
 
 <h2>Mark V: Yes, this many revisions!</h2>
 
@@ -55,9 +55,9 @@
 
 <p>Here's what the current model looks like:</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/top.jpg" alt="Receiver Top" /></p>
+<p><img src="https://aimatt.com/archive/images/posts/ppm-receiver/top.jpg" alt="Receiver Top" /></p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/bottom.jpg" alt="Receiver Bottom" /></p>
+<p><img src="https://aimatt.com/archive/images/posts/ppm-receiver/bottom.jpg" alt="Receiver Bottom" /></p>
 
 <h1>Usage</h1>
 
@@ -94,26 +94,26 @@
 
 <p>Flip the Arduino over. Slide the explorer on the headers, facing up. Make sure GND matches up with GND on both boards. Put some hot glue between the boards to help them stick together. Solder the explorer onto the headers. They are now permanently joined! You should have something like this:</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/side.jpg" alt="Receiver Bottom" /></p>
+<p><img src="https://aimatt.com/archive/images/posts/ppm-receiver/side.jpg" alt="Receiver Bottom" /></p>
 
 <h2>Use it!</h2>
 
 <p>Set up your XBee or WiFly chip and insert it into the receiver. Get the code from <a href="https://github.com/mattwilliamson/Arduino-RC-Receiver/blob/master/joystick.py">joystick.py</a> and make sure the <a href="http://www.pygame.org/install.html">pygame</a> python module is installed.</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/pluggedin.jpg" alt="Plugged In" /></p>
+<p><img src="https://aimatt.com/archive/images/posts/ppm-receiver/pluggedin.jpg" alt="Plugged In" /></p>
 
 <p>If you are using a WiFly, make sure you set it up to do Ad-Hoc WiFi network and then connect to it from your computer once it is plugged in. Make sure the following line is uncommented when using a WifFly:</p>
 
 <pre><code>SERIAL_PORT = 'socket://169.254.1.1:2000'
 </code></pre>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/wifi.png" alt="Wifi" /></p>
+<p><img src="https://aimatt.com/archive/images/posts/ppm-receiver/wifi.png" alt="Wifi" /></p>
 
 <p>Plug the receiver into your quadcopter. If you are running MultiWii, the signal (white wire) should be connected to <code>DIGITAL 2</code> on an ATmega328 Arduino or <code>DIGITAL 19</code> on a Mega.</p>
 
 <p>Plug in your joystick and run <code>joystick.py</code>. It may take a minute to establish an IP address after connecting and you may see "no route to host". Keep trying until it works. Once it does, you'll see the values being sent to the receiver printed out every couple seconds to make sure it's still alive. And you should be getting PPM output on your quad.</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/console.png" alt="joystick.py" /></p>
+<p><img src="https://aimatt.com/archive/images/posts/ppm-receiver/console.png" alt="joystick.py" /></p>
 
 <p>The receiver status LED will blink until it begins receiving commands and then will be solid.</p>
 

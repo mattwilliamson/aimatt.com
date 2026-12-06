@@ -109,15 +109,15 @@
 
 <p>Take your PCB (that will fit your favorite mug).</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/coaster/overview.jpg" alt="overview" /></p>
+<p><img src="/archive/images/posts/coaster/overview.jpg" alt="overview" /></p>
 
 <p>Stick some self adhesive pads on the bottom</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/coaster/pads.jpg" alt="pads" /></p>
+<p><img src="/archive/images/posts/coaster/pads.jpg" alt="pads" /></p>
 
 <p>Easy enough.</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/coaster/mug.jpg" alt="mug" /></p>
+<p><img src="/archive/images/posts/coaster/mug.jpg" alt="mug" /></p>
 
 <p>Go forth and sell them on <a href="http://etsy.com">Etsy</a> or <a href="http://tindie.com">Tindie</a>!</p>
 </div>
@@ -185,7 +185,7 @@
 
 <p>I thought this would be the final version. I have a bunch of DIP ATmega328 chips, so I decided to solder one up <a href="http://en.wikipedia.org/wiki/Point-to-point_construction">deadbug</a>-style. It worked great and was much smaller than an Arduino Nano, but looked like&#8230; well, a dead bug! It just kinda hung there inline with the wires and there wasn&#8217;t really a nice way to keep it attached to the frame besides a rubber band. I also globbed it with hot glue to strengthen the connections and prevent shorts.</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/deadbug.jpg" alt="Deadbug" /></p>
+<p><img src="/archive/images/posts/ppm-receiver/deadbug.jpg" alt="Deadbug" /></p>
 
 <h2>Mark V: Yes, this many revisions!</h2>
 
@@ -193,9 +193,9 @@
 
 <p>Here&#8217;s what the current model looks like:</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/top.jpg" alt="Receiver Top" /></p>
+<p><img src="/archive/images/posts/ppm-receiver/top.jpg" alt="Receiver Top" /></p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/bottom.jpg" alt="Receiver Bottom" /></p>
+<p><img src="/archive/images/posts/ppm-receiver/bottom.jpg" alt="Receiver Bottom" /></p>
 
 <h1>Usage</h1>
 
@@ -231,26 +231,26 @@
 
 <p>Flip the Arduino over. Slide the explorer on the headers, facing up. Make sure GND matches up with GND on both boards. Put some hot glue between the boards to help them stick together. Solder the explorer onto the headers. They are now permanently joined! You should have something like this:</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/side.jpg" alt="Receiver Bottom" /></p>
+<p><img src="/archive/images/posts/ppm-receiver/side.jpg" alt="Receiver Bottom" /></p>
 
 <h2>Use it!</h2>
 
 <p>Set up your XBee or WiFly chip and insert it into the receiver. Get the code from <a href="https://github.com/mattwilliamson/Arduino-RC-Receiver/blob/master/joystick.py">joystick.py</a> and make sure the <a href="http://www.pygame.org/install.html">pygame</a> python module is installed.</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/pluggedin.jpg" alt="Plugged In" /></p>
+<p><img src="/archive/images/posts/ppm-receiver/pluggedin.jpg" alt="Plugged In" /></p>
 
 <p>If you are using a WiFly, make sure you set it up to do Ad-Hoc WiFi network and then connect to it from your computer once it is plugged in. Make sure the following line is uncommented when using a WifFly:</p>
 
 <pre><code>SERIAL_PORT = 'socket://169.254.1.1:2000'
 </code></pre>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/wifi.png" alt="Wifi" /></p>
+<p><img src="/archive/images/posts/ppm-receiver/wifi.png" alt="Wifi" /></p>
 
 <p>Plug the receiver into your quadcopter. If you are running MultiWii, the signal (white wire) should be connected to <code>DIGITAL 2</code> on an ATmega328 Arduino or <code>DIGITAL 19</code> on a Mega.</p>
 
 <p>Plug in your joystick and run <code>joystick.py</code>. It may take a minute to establish an IP address after connecting and you may see &#8220;no route to host&#8221;. Keep trying until it works. Once it does, you&#8217;ll see the values being sent to the receiver printed out every couple seconds to make sure it&#8217;s still alive. And you should be getting PPM output on your quad.</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/console.png" alt="joystick.py" /></p>
+<p><img src="/archive/images/posts/ppm-receiver/console.png" alt="joystick.py" /></p>
 
 <p>The receiver status LED will blink until it begins receiving commands and then will be solid.</p>
 
@@ -299,7 +299,7 @@
 
   <div class="entry-content"><p>After seeing hobbyist-oriented batch PCB services, such as Sparkfun&#8217;s BatchPCB and Laen&#8217;s OSHPark, I decided instead of squeezing an Arduino Mega and a DFRobotics shield into a plastic food container, I would make my own, compact PCB and send it out to be manufactured. To my dismay, it all worked on the first try!</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/quadcopter/quad_pcb_unpopulated.jpg" alt="PCB Unpopulated" /></p>
+<p><img src="/archive/images/posts/quadcopter/quad_pcb_unpopulated.jpg" alt="PCB Unpopulated" /></p>
 
 <h2>Step 1: Establish requirements</h2>
 
@@ -328,7 +328,7 @@
 
 <p>Then I needed to map these pins to the ATmega328&#8217;s pins, since Arduino&#8217;s pins don&#8217;t match the microcontroller&#8217;s. So I used the following image, snagged from the <a href="http://arduino.cc">Arduino.cc</a> site.</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/Atmega168PinMap2.png" alt="Arduino Pins" /></p>
+<p><img src="/archive/images/posts/Atmega168PinMap2.png" alt="Arduino Pins" /></p>
 
 <h2>Step 3: Pick out the parts</h2>
 
@@ -357,17 +357,17 @@
 
 <p>First, I laid out the schematic, which was made <strong>so much easier</strong> thanks to <a href="https://github.com/sparkfun/SparkFun-Eagle-Library">Sparkfun&#8217;s parts library</a>.</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/quadcopter/quad_pcb_schematic.png" alt="Schematic" /></p>
+<p><img src="/archive/images/posts/quadcopter/quad_pcb_schematic.png" alt="Schematic" /></p>
 
 <p>Then I roughly laid out the board, following the tutorial and just used EAGLE&#8217;s autorouter to route the traces.</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/quadcopter/quad_pcb_layput.png" alt="Layout" /></p>
+<p><img src="/archive/images/posts/quadcopter/quad_pcb_layput.png" alt="Layout" /></p>
 
 <h2>Step 5: Fabrication</h2>
 
 <p>I was looking into various hobbyist PCB fabrication services and I was liking the DorkbotPDX service the most when I realized it had been just re-done and had become <a href="http://oshpark.com/">OSHPark.com</a>. Since then, I&#8217;ve basically been using that site as a Gerber file viewer to see how my design will look on a final board. When I finally got to a point where I liked the board, I submitted my board and paid the $30 to have it fabricated and shipped to me. It took about 3 or 4 weeks to get them, but it was like Christmas when I did!</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/quadcopter/pcb_order.png" alt="OSHPark" /></p>
+<p><img src="/archive/images/posts/quadcopter/pcb_order.png" alt="OSHPark" /></p>
 
 <h2>Step 6: Soldering</h2>
 
@@ -389,7 +389,7 @@
 
 <p>I hot-glued some standoffs on the plastic container and screwed the board onto the standoffs. Plugged in the BEC for power, plugged in the motors (easy thanks to the silkscreen) and plugged in the serial PPM receiver. Easy as pie, compared to using an Arduino where you have to constantly check out the MultiWii site to figure out which pins were which.</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/quadcopter/pcb_installed.jpg" alt="PCB Installed" /></p>
+<p><img src="/archive/images/posts/quadcopter/pcb_installed.jpg" alt="PCB Installed" /></p>
 
 <p>Then I plugged in the battery and, amazingly, I heard beeps from all 4 ESCs. Success!</p>
 
@@ -401,7 +401,7 @@
 
 <p>As a side note, I had a Hawaiian themed party last week and we have a left over fake parrot. I figured it could help me keep track of the orientation of my quadcopter instead of forgetting which way it&#8217;s facing. Here&#8217;s how it looks:</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/quadcopter/quadcopter_parrot.jpg" alt="PCB Installed" /></p>
+<p><img src="/archive/images/posts/quadcopter/quadcopter_parrot.jpg" alt="PCB Installed" /></p>
 </div>
   
   
@@ -439,13 +439,13 @@
 
   <div class="entry-content"><p>It&#8217;s official. I now know how to program a robotic car.</p>
 
-<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/cs373_certificate.png" alt="Certificate" /></p>
+<p><img src="/archive/images/posts/cs373_certificate.png" alt="Certificate" /></p>
 
 <p>It was not easy by any means, but I aced Udacity&#8217;s seven-week class, <a href="http://www.udacity.com/view#Course/cs373/CourseRev/feb2012">CS373: Programming a Robotic Car</a>. I spent a few hours a week on homework and a few hours a week on classwork, with the seventh week being the final exam.</p>
 
 <p>I had to brush up on some math concepts I started to forget, like matrix arithmetic and probabilities, but I was able to get through, thanks to the <a href="http://www.khanacademy.org/">Khan Academy</a>. Some of the topics I learned about were:</p>
 
-<p><img class="right" src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/google_car.jpg" title="Google Self Driving Car" ></p>
+<p><img class="right" src="/archive/images/posts/google_car.jpg" title="Google Self Driving Car" ></p>
 
 <ul>
 <li><a href="http://en.wikipedia.org/wiki/Monte_Carlo_localization">Markov localization</a></li>
@@ -661,8 +661,8 @@ to send me an SMS when motion (cat/burglar/child) triggers the Arduino. You can 
 
 
 
-  <img SRC="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/nate_kapitanski.png" alt="Nate Kapitanski Miami Florida" width="10" height="10" />
-    <img SRC="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/nathan_kapitanski.png" alt="Nathan Kapitanski Rutland Vermont" width="10" height="10" />
-    <img SRC="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/jammasternate.png" alt="jammasternate" width="10" height="10" />
+  <img SRC="/archive/images/posts/nate_kapitanski.png" alt="Nate Kapitanski Miami Florida" width="10" height="10" />
+    <img SRC="/archive/images/posts/nathan_kapitanski.png" alt="Nathan Kapitanski Rutland Vermont" width="10" height="10" />
+    <img SRC="/archive/images/posts/jammasternate.png" alt="jammasternate" width="10" height="10" />
 </body>
 </html>
