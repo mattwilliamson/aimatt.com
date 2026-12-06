@@ -1,6 +1,6 @@
 // 110 · Quiet glass. No dependencies: one shader (glass.js) used four times,
 // plus a handful of small interactions.
-import { makeGlass } from './quiet-glass.js?v=146g';
+import { makeGlass } from './quiet-glass.js?v=146j';
 
 const STILL = document.documentElement.classList.contains('still');
 const PHONE = matchMedia('(max-width: 860px)').matches;
