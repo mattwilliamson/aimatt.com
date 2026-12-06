@@ -239,16 +239,16 @@ if (touring) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Card figures: 110's glass (144). The same glass on the same floor,   */
-/* a different light inside; both cards share one WebGL context.        */
+/* Card figures (145): Pulse is 82's glass cube (one three.js context),  */
+/* TelAPI is 127's fan-out (Canvas2D). Loaded as the Work section nears. */
 /* ------------------------------------------------------------------ */
 {
   const figs = [...document.querySelectorAll('canvas.viz')];
   let started = false;
   const start = () => {
     if (started) return; started = true;
-    import('./glass.js').then(({ makeCardGlasses }) => {
-      makeCardGlasses(figs.map((c) => ({ canvas: c, mode: +c.dataset.mode, card: c.closest('.card') })), { still: STILL, phone: PHONE });
+    import('./cards.min.js').then(({ makeCards }) => {
+      makeCards(figs.map((c) => ({ canvas: c, mode: +c.dataset.mode })), { still: STILL, phone: PHONE });
     }).catch((e) => console.warn(e));
   };
   const gio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { gio.disconnect(); start(); } }, { rootMargin: '100% 0px 100% 0px' });

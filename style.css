@@ -282,6 +282,8 @@ h2 { font-size: clamp(32px, 4.1vw, 60px); line-height: 1.02; letter-spacing: -0.
   padding: 22px var(--pad) calc(22px + env(safe-area-inset-bottom)); color: rgb(243 240 234 / .55); font-size: 10.5px;
 }
 .foot time { font-variant-numeric: tabular-nums; }
+.foot__old { color: inherit; text-decoration: none; }
+.foot__old:hover { color: var(--ink-2); }
 
 /* ---------- phone ---------- */
 @media (max-width: 860px) {
@@ -411,3 +413,14 @@ kbd { font: inherit; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line
 .sec[data-hue="4"] .idx::before { background: var(--teal); }
 .play .idx::before { width: 28px; background: var(--aurora); }
 .sec[data-hue] .idx::before, .play .idx::before { height: 1.5px; }
+
+/* 144: Matt's headshot, where people decide to reach out. Plain and professional: a hairline, no color. */
+.me {
+  display: block; width: clamp(96px, 9vw, 132px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 30%;
+  margin-bottom: clamp(26px, 4vh, 40px);
+  /* a dark gap, then a clear light-gray ring, then a soft neutral glow: visible, no color */
+  box-shadow: 0 0 0 4px #0b0a09, 0 0 0 5.5px rgb(236 232 226 / .6), 0 0 34px 2px rgb(236 232 226 / .16);
+}
+
+/* 145: the TelAPI figure takes a click to send another request */
+.card__fig:has(.viz[data-mode="2"]) { cursor: pointer; }
