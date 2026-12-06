@@ -1,6 +1,6 @@
 // 110 · Quiet glass. No dependencies: one shader (glass.js) used four times,
 // plus a handful of small interactions.
-import { makeGlass } from './quiet-glass.js?v=146j';
+import { makeGlass } from './quiet-glass.js?v=146q';
 
 const STILL = document.documentElement.classList.contains('still');
 const PHONE = matchMedia('(max-width: 860px)').matches;
@@ -100,7 +100,7 @@ phs.forEach((b) => {
 let tourT = 0, touring = !STILL && !/[?&]notour/.test(location.search);
 function stopTour() { if (!touring) return; touring = false; clearTimeout(tourT); }
 if (touring) {
-  const steps = [1, 3, HOME]; let i = 0;
+  const steps = [1, HOME]; let i = 0;
   const next = () => { if (!touring) return; open(steps[i]); i++; if (i < steps.length) tourT = setTimeout(next, 4400); else touring = false; };
   tourT = setTimeout(next, 5600);
   ['wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, () => { if (touring) { stopTour(); open(pinned); } }, { once: true, passive: true }));

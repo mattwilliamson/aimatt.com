@@ -497,3 +497,8 @@ kbd { font: inherit; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line
 .repos li:not(:has(a)) { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
 /* 146: one phrase is always lit (AI by default): solid underline in its color, the sentence stays at full strength */
 .ph.is-on { color: color-mix(in srgb, var(--ph) 55%, #fff); background-image: linear-gradient(var(--ph), var(--ph)); background-size: 100% 1.5px; }
+/* 146: a caption with two sources: the wrapper is plain text, each link is underlined */
+span.src { border-bottom: 0; }
+span.src:hover { color: var(--ink-3); }
+span.src a { color: inherit; border-bottom: 1px solid var(--line-2); transition: color .25s, border-color .25s; }
+span.src a:hover { color: var(--acc); border-color: var(--acc); }
