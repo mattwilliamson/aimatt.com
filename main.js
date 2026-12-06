@@ -247,7 +247,7 @@ if (touring) {
   let started = false;
   const start = () => {
     if (started) return; started = true;
-    import('./cards.min.js').then(({ makeCards }) => {
+    import('./cards.min.js?v=145a').then(({ makeCards }) => {
       makeCards(figs.map((c) => ({ canvas: c, mode: +c.dataset.mode })), { still: STILL, phone: PHONE });
     }).catch((e) => console.warn(e));
   };
@@ -690,7 +690,7 @@ let edgeHook = null;
   });
   let stillT = 0;
   let ribbonP = null;
-  const loadRibbon = () => ribbonP || (ribbonP = import('./instrument.min.js').catch((e) => { console.warn(e); root.classList.add('no-ribbon'); ribbonP = null; }));
+  const loadRibbon = () => ribbonP || (ribbonP = import('./instrument.min.js?v=145a').catch((e) => { console.warn(e); root.classList.add('no-ribbon'); ribbonP = null; }));
   new IntersectionObserver(([e]) => { if (e.isIntersecting) loadRibbon(); }, { rootMargin: '150% 0px 150% 0px' }).observe(stageEl);
   stageEl.addEventListener('focusin', loadRibbon);
 
