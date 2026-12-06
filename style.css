@@ -297,3 +297,99 @@ h2 { font-size: clamp(32px, 4.1vw, 60px); line-height: 1.02; letter-spacing: -0.
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
 }
+
+/* ================================================================== */
+/* 144 additions on top of 87. Nothing above this line is changed.     */
+/* ================================================================== */
+:root {
+  /* 138's four lights, used only as light at the frame and in the ribbon */
+  --pink: #ff6fae; --violet: #a07bff; --blue: #5b93ff; --orange: #ffa25e;
+  --aurora: linear-gradient(90deg, var(--orange), var(--pink), var(--violet), var(--blue));
+}
+
+/* ---------- the edge light (138), a layer over the page ---------- */
+.edge {
+  position: fixed; inset: 0; width: 100vw; height: 100lvh; display: block;
+  z-index: 40; pointer-events: none; mix-blend-mode: screen;
+}
+
+/* ---------- 07 Play: the instrument (19), in 87's section style ---------- */
+.play .sec__head { margin-bottom: 0; }
+.play__stage { position: relative; display: flex; flex-direction: column; padding-bottom: 8px; }
+.stage { position: relative; height: clamp(300px, 50vh, 520px); margin-top: clamp(8px, 2vh, 24px); }
+.stage canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  touch-action: pan-y; cursor: crosshair;
+}
+.no-ribbon .stage::after {
+  content: ""; position: absolute; left: 10%; right: 10%; top: 50%; height: 2px; border-radius: 2px;
+  background: var(--aurora); filter: blur(1px);
+}
+.instrument { position: relative; z-index: 2; }
+.keys { position: relative; height: 54px; }
+.key {
+  position: absolute; top: 0; height: 54px; width: var(--w); left: calc(var(--x) * 100% - var(--w) / 2);
+  display: grid; justify-items: center; align-content: start; gap: 9px; padding: 2px 0 0;
+  color: var(--ink-3); font: 500 11px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .02em;
+  -webkit-tap-highlight-color: transparent;
+}
+.key::before {
+  content: ""; width: 1px; height: 16px; background: var(--c); opacity: .5; border-radius: 1px;
+  transition: height .5s var(--ease), opacity .5s, width .5s, box-shadow .5s;
+}
+.key .k { box-shadow: inset 0 0 0 1px var(--line-2); border-radius: 4px; min-width: 20px; padding: 3px 4px; text-align: center; transition: color .3s, box-shadow .3s; }
+.key:hover::before, .key.on::before { height: 22px; opacity: 1; width: 2px; box-shadow: 0 0 12px var(--c); }
+.key:hover .k, .key.on .k { color: var(--ink); box-shadow: inset 0 0 0 1px var(--c); }
+.key.on::before { transition-duration: .05s; }
+.key:focus-visible { outline-offset: -2px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; padding: 14px var(--pad) 0; }
+/* the same quiet pill as 87's "next" links */
+.sound, .keep {
+  display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px 12px 16px; border-radius: 99px;
+  font-size: 15px; font-weight: 480; color: var(--ink);
+  background: rgb(255 248 238 / .05); box-shadow: inset 0 0 0 1px var(--line-2);
+  transition: background .3s, box-shadow .3s;
+}
+.sound:hover, .keep:hover { background: rgb(255 248 238 / .1); box-shadow: inset 0 0 0 1px rgb(255 248 238 / .3); }
+.sound .ico { width: 18px; height: 18px; }
+.sound .w1, .sound .w2 { opacity: 0; transition: opacity .3s; }
+.sound .x { opacity: .9; transition: opacity .3s; }
+.sound[aria-pressed="true"] .w1, .sound[aria-pressed="true"] .w2 { opacity: 1; }
+.sound[aria-pressed="true"] .x { opacity: 0; }
+.sound.nudge { animation: nudge 1.1s ease; }
+@keyframes nudge { 30% { box-shadow: inset 0 0 0 1px var(--acc), 0 0 0 4px var(--acc-soft); } }
+.keep { padding: 12px 18px; }
+.keep .fmt { font-size: 10px; color: var(--ink-3); box-shadow: inset 0 0 0 1px var(--line-2); border-radius: 4px; padding: 3px 4px; }
+.keepwrap { display: inline-flex; align-items: center; gap: 14px; }
+.keepwrap[hidden] { display: none; }
+.clear { font-size: 14px; color: var(--ink-2); border-bottom: 1px solid var(--line-2); transition: color .25s, border-color .25s; }
+.clear:hover { color: var(--ink); border-color: var(--ink-2); }
+.hint { color: var(--ink-3); font-size: 11px; letter-spacing: .02em; text-align: center; }
+kbd { font: inherit; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); border-radius: 4px; padding: 0 4px; }
+.touch-hint { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .kbd-hint { display: none; } .touch-hint { display: inline; }
+  .key .k { display: none; }
+  .key::before { height: 22px; }
+}
+.play__note { width: 100%; max-width: var(--max); margin: 22px auto 0; padding: 0 var(--pad); color: var(--ink-3); font-size: 10.5px; text-transform: none; letter-spacing: .01em; text-align: center; text-wrap: balance; }
+@media (max-width: 860px) {
+  .stage { height: 38svh; min-height: 250px; }
+  .keys, .key { height: 50px; }
+  .hint { display: flex; flex-direction: column; gap: 2px; }
+  .hint .sep { display: none; }
+  .play__note { margin-top: 16px; }
+}
+
+/* ---------- 144: a little more color (Matt: "We may want a little more color variation too") ----------
+   87's warm palette stays the base. Each section's number tick takes the hue of the light that
+   runs up the frame as it arrives; the Play tick carries the ribbon's whole range. */
+:root { --teal: #4fd3c4; }
+.sec[data-hue="0"] .idx::before { background: var(--pink); }
+.sec[data-hue="1"] .idx::before { background: var(--violet); }
+.sec[data-hue="2"] .idx::before { background: var(--blue); }
+.sec[data-hue="3"] .idx::before { background: var(--orange); }
+.sec[data-hue="4"] .idx::before { background: var(--teal); }
+.play .idx::before { width: 28px; background: var(--aurora); }
+.sec[data-hue] .idx::before, .play .idx::before { height: 1.5px; }
