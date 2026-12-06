@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matt Williamson · Principal Engineer</title>
+<meta name="description" content="Matt Williamson, Principal Engineer. Real-time systems that protect millions of people, and every layer they run on.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+
+<header class="hero" id="top">
+  <div class="intro">
+    <h1>Matt Williamson</h1>
+    <p class="role">Principal Engineer</p>
+    <p class="line">I build real-time systems that protect millions of people, and every layer they run on, from the circuit board to the global cloud.</p>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="instrument" role="group" aria-labelledby="inst-title">
+    <h2 class="vh" id="inst-title">A ribbon you can play</h2>
+    <div class="keys" id="keys" role="toolbar" aria-label="Notes, low to high" aria-orientation="horizontal"></div>
+    <div class="controls">
+      <button class="sound" id="sound" type="button" aria-pressed="true" aria-describedby="hint">
+        <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path class="w1" d="M13 7.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="w2" d="M15.3 5a7.2 7.2 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="x" d="M13 7.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="lbl">Sound on</span>
+      </button>
+      <p class="hint" id="hint"><span class="kbd-hint">Play the ribbon with <kbd>A</kbd>–<kbd>;</kbd> or a click</span><span class="touch-hint">Tap or swipe the ribbon to play</span><span class="sep" aria-hidden="true"> · </span><span>synthesized notes, no microphone</span></p>
+      <div class="keepwrap" id="keepwrap" hidden>
+        <button class="keep" id="keep" type="button">Keep what you played <span class="fmt">PNG</span></button>
+        <button class="clear textbtn" id="clear" type="button">Clear</button>
+      </div>
+    </div>
+    <p class="vh" aria-live="polite" id="live"></p>
+  </div>
+</header>
+
+<main id="work">
+
+  <section class="block star" style="--h: 0">
+    <p class="label"><span class="dot"></span>Now · Pindrop Pulse</p>
+    <div class="body">
+      <h2 class="big">I built the real-time scoring engine behind Pindrop Pulse, which protects people from phone fraud and deepfake calls.</h2>
+      <p class="sub">Principal Software Engineer at Pindrop since July 2024.</p>
+      <figure class="figure">
+        <p class="num">130M+</p>
+        <figcaption>calls a year assessed by Pindrop Pulse. <a href="https://www.pindrop.com/resources/article/how-pindrop-product-teams-innovated-for-future" rel="noopener">Source: Pindrop</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" style="--h: 1">
+    <p class="label"><span class="dot"></span>Zero to acquisition</p>
+    <div class="body">
+      <h2 class="big">Engineer #1, then Chief Architect, of TelAPI. Acquired by Avaya in 2016.</h2>
+      <p class="sub">A cloud voice and SMS API platform, renamed Zang after the acquisition. I kept evolving it as architect and engineering manager until 2022: about 180 Go/gRPC microservices on geo-redundant Kubernetes.</p>
+    </div>
+  </section>
+
+  <section class="block trio" style="--h: 2" aria-labelledby="rec-title">
+    <p class="label" id="rec-title"><span class="dot"></span>On the record</p>
+    <div class="cards">
+      <article>
+        <p class="k">Patent</p>
+        <h3>Long polling for clustered application load balancing</h3>
+        <p>EU 18213833.9, issued 2019, with three co-inventors.</p>
+      </article>
+      <article>
+        <p class="k">Winner, NVIDIA × LlamaIndex Developer Contest</p>
+        <h3>Plot-o-matic</h3>
+        <p>One prompt to an illustrated story with video, narration and music. December 2024.</p>
+      </article>
+      <article>
+        <p class="k">Stack Overflow</p>
+        <h3>Top 0.02% of accounts</h3>
+        <p>About 6.3M people reached.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block range" style="--h: 3" aria-labelledby="range-title">
+    <p class="label"><span class="dot"></span>Range</p>
+    <div class="body">
+      <h2 class="big" id="range-title">Every layer, from the circuit board to the global cloud.</h2>
+      <p class="sub">The ribbon runs low to high. So does the work: hardware at the bottom, people at the top.</p>
+      <ol class="layers" id="layers" reversed>
+        <li>People &amp; org</li>
+        <li>Global deployment <span>geo-redundant Kubernetes, AWS, GCP</span></li>
+        <li>Platform architecture</li>
+        <li>Services &amp; concurrency</li>
+        <li>Data <span>Spanner, BigQuery</span></li>
+        <li>Algorithms</li>
+        <li>AI &amp; ML</li>
+        <li>Trust &amp; security</li>
+        <li>Telecom <span>SIP, SMS</span></li>
+        <li>Network <span>raw packets</span></li>
+        <li>Clients <span>web, iOS, Android, games</span></li>
+        <li>Audio &amp; video</li>
+        <li>Radio <span>SDR, BLE</span></li>
+        <li>Hardware &amp; firmware <span>PCB design, ESP32, a flight controller sold on Tindie, robots</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" style="--h: 4" aria-labelledby="curve-title">
+    <p class="label"><span class="dot"></span>Ahead of the curve</p>
+    <div class="body">
+      <h2 class="big" id="curve-title">Early every time, and still current.</h2>
+      <ol class="dates">
+        <li><time>2009</time><span>Erlang Chord DHT and a distributed filesystem</span></li>
+        <li><time>2009</time><span>Browser-based map-reduce</span></li>
+        <li><time>2010–16</time><span>A cloud voice platform, as engineer #1</span></li>
+        <li><time>2012</time><span>Udacity self-driving-car course, CS373</span></li>
+        <li><time>2022–23</time><span>Production ML in Go, and in-browser face recognition</span></li>
+        <li><time>2026</time><span>Production systems built with coding agents</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" style="--h: 5" aria-labelledby="mult-title">
+    <p class="label"><span class="dot"></span>Multiplier</p>
+    <div class="body">
+      <h2 class="big" id="mult-title">I build the agent tooling other engineers use.</h2>
+      <p class="sub">Claude Code plugins and agent tooling my engineering org adopted. I mentor, and I have run about 80 interviews.</p>
+      <ul class="repos">
+        <li><a href="https://github.com/mattwilliamson" rel="noopener">chordial</a><span>Erlang Chord DHT, 2009</span></li>
+        <li><a href="https://github.com/mattwilliamson" rel="noopener">arduino-sms-alarm</a><span>240★, featured on the Arduino blog</span></li>
+        <li><a href="https://github.com/mattwilliamson" rel="noopener">deepdrive</a><span>ROS2 robot</span></li>
+        <li><a href="https://github.com/mattwilliamson" rel="noopener">comfyui-ai-gamedev</a><span>&nbsp;</span></li>
+        <li><a href="https://github.com/mattwilliamson" rel="noopener">Claude Code plugins</a><span>&nbsp;</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="end-title">
+    <h2 class="end-title" id="end-title">Matt Williamson</h2>
+    <p class="end-role">Principal Engineer · Rhinebeck, NY</p>
+    <nav class="links" aria-label="Next steps">
+      <a class="primary" href="/">Home</a>
+      <a href="https://github.com/mattwilliamson" rel="noopener">GitHub</a>
+      <a href="/archive/">Old blog (2012–2016)</a>
+    </nav>
+    <p class="end-keep" id="endkeep" hidden>Before you go: <button class="textbtn" id="keep2" type="button">keep the phrase you played</button>.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Ribbon after Matt DesLauriers' “silk” (Codevember 2015, MIT). Notes are synthesized in your browser; nothing is recorded or sent.</p>
+</footer>
+</body>
+</html>
