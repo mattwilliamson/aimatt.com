@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Matt Williamson · Principal Software Engineer</title>
-<meta name="description" content="Matt Williamson, Principal Software Engineer. I build large, real-time systems, and the AI inside them, that millions of people rely on.">
+<title>Matt Williamson · Principal Software Engineer, AI</title>
+<meta name="description" content="Matt Williamson, Principal Software Engineer, AI. I build real-time AI, and the large systems that run it, that millions of people rely on.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#070706">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070706'/%3E%3Crect x='10.5' y='10.5' width='11' height='11' rx='1.5' transform='rotate(45 16 16)' fill='none' stroke='%23f3f0ea' stroke-opacity='.7'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23ffb36a'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=145a">
+<link rel="stylesheet" href="style.css?v=146e">
 <script>
 (function () {
   var d = document.documentElement;
@@ -18,47 +18,43 @@
   d.className += rm ? ' still' : ' moving';
 })();
 </script>
-<script type="module" src="main.js?v=145a"></script>
+<script type="module" src="main.js?v=146e"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
 
-<!-- 144: 138's edge light, a layer over 87. Light only: it takes no space and never covers a control. -->
-<canvas class="edge" id="edge" aria-hidden="true"></canvas>
-
-<header class="top">
-  <a class="mark" href="#top" aria-label="Matt Williamson, back to top">
-    <span class="mark__mw">MW</span>
-  </a>
+<header class="top" id="top-bar">
+  <a class="mark" href="#top" aria-label="Matt Williamson, back to top"><span class="mark__glass" aria-hidden="true"></span></a>
   <nav class="top__nav" aria-label="Elsewhere">
     <a href="https://github.com/mattwilliamson">GitHub</a>
     <a href="https://www.linkedin.com/in/aimatt">LinkedIn</a>
     <a href="mailto:matt@aimatt.com">Email</a>
   </nav>
-  <p class="top__where mono"><span>Rhinebeck, NY</span> <time class="clock" aria-label="Local time in Rhinebeck">--:--</time></p>
+  <p class="top__where mono">Rhinebeck, NY</p>
 </header>
 
 <main>
-  <!-- 0. The first screen -->
+  <!-- The first screen: one sentence, and one small piece of glass that answers it -->
   <section class="hero" id="top" aria-labelledby="name">
-    <canvas class="horizon" id="horizon" aria-hidden="true"></canvas>
+    <canvas class="scene" id="scene" aria-hidden="true"></canvas>
     <div class="hero__copy">
-      <p class="kicker mono"><span class="dot" aria-hidden="true"></span>Principal Software Engineer</p>
+      <p class="kicker mono"><span class="dot" aria-hidden="true"></span>Principal Software Engineer, AI</p>
       <h1 id="name">Matt Williamson</h1>
-      <p class="line" id="line">I build <button type="button" class="ph" data-k="1" aria-describedby="cap">large, real&#8209;time systems</button>, and <button type="button" class="ph" data-k="2" aria-describedby="cap">the AI inside them</button>, that <button type="button" class="ph" data-k="3" aria-describedby="cap">millions of people</button> rely&nbsp;on.</p>
+      <p class="line" id="line">I build <button type="button" class="ph" data-k="2" aria-describedby="cap">real&#8209;time AI</button>, and <button type="button" class="ph" data-k="1" aria-describedby="cap">the large systems that run it</button>, that <button type="button" class="ph" data-k="3" aria-describedby="cap">millions of people</button> rely&nbsp;on.</p>
       <div class="cap" id="cap" aria-live="polite">
-        <p class="cap__p is-on" data-k="0">Principal Software Engineer at Pindrop, on the real-time engine behind Pindrop Pulse. Before that, engineer #1 and Chief Architect of TelAPI, acquired by Avaya in&nbsp;2016.</p>
-        <p class="cap__p" data-k="1"><span class="cap__tag mono">Systems</span>At Pindrop, the real-time scoring engine behind Pindrop Pulse. Before that at TelAPI, a cloud voice and SMS platform I built from the first line of code, which grew to ~180 Go/gRPC microservices on geo-redundant&nbsp;Kubernetes.</p>
-        <p class="cap__p" data-k="2"><span class="cap__tag mono">AI</span>Production ML in Go and face recognition in the browser, 2022–23. NVIDIA × LlamaIndex Developer Contest winner, 2024. Production systems built with coding agents,&nbsp;today.</p>
-        <p class="cap__p" data-k="3"><span class="cap__tag mono">People</span>Pindrop Pulse protects people from phone fraud and deepfake calls. It assesses 130M+ calls a year, by Pindrop’s own&nbsp;count.</p>
+        <p class="cap__p is-on" data-k="0">Today I’m at Pindrop, building the real-time AI in Pindrop Pulse that flags deepfake voices and bots posing as real people on phone calls. Before that, I was engineer #1 and then Chief Architect of TelAPI, acquired by Avaya in&nbsp;2016.</p>
+        <p class="cap__p" data-k="1"><span class="cap__tag mono">Systems</span>At Pindrop I designed the real-time AI engines in Pindrop Pulse, which score live phone calls at scale. At TelAPI I built a cloud voice and SMS platform from the first line of code, which grew to ~180 Go/gRPC microservices on geo-redundant&nbsp;Kubernetes.</p>
+        <p class="cap__p" data-k="2"><span class="cap__tag mono">AI</span>Real-time AI on live phone calls at Pindrop, flagging deepfake voices and bots posing as real people. Pindrop MVP of the year, 2023. NVIDIA × LlamaIndex Developer Contest winner, 2024. Production systems built with coding agents,&nbsp;today.</p>
+        <p class="cap__p" data-k="3"><span class="cap__tag mono">People</span>Pindrop Pulse protects people from phone fraud and deepfake calls: 130M+ calls a year, by Pindrop’s count. <a class="src mono" href="https://www.pindrop.com/resources/article/how-pindrop-product-teams-innovated-for-future">Source: Pindrop<span aria-hidden="true"> ↗</span></a></p>
       </div>
       <button type="button" class="back mono" id="back" hidden><span aria-hidden="true">←</span> Back to now</button>
     </div>
+    <p class="fig mono" id="fig" aria-hidden="true"><span class="fig__k">Fig.</span> <span class="fig__t" data-k="0">One system, lit from inside</span><span class="fig__t" data-k="1">Many parts, one system</span><span class="fig__t" data-k="2">The AI, inside</span><span class="fig__t" data-k="3">Everyone it reaches</span></p>
     <a class="cue mono" href="#work"><span>Selected work</span><span class="cue__line" aria-hidden="true"></span></a>
   </section>
 
-  <!-- 1. The work: two headline systems, equal weight -->
-  <section class="sec work" data-hue="3" id="work" aria-labelledby="work-h">
+  <!-- 1. The work: two systems, equal weight, the same glass -->
+  <section class="sec work" id="work" aria-labelledby="work-h">
     <header class="sec__head">
       <p class="idx mono">01 — Work</p>
       <h2 id="work-h">Built to run at scale.</h2>
@@ -72,9 +68,10 @@
           <span class="card__figcap mono" aria-hidden="true">A voice on a call, drawn in light</span>
         </div>
         <div class="card__body">
-          <p class="card__meta mono"><span>Now</span><span>Pindrop · Principal Software Engineer</span></p>
-          <h3 id="pulse-h">The real-time engine behind Pindrop&nbsp;Pulse</h3>
-          <p>I built the real-time scoring engine behind Pindrop Pulse, which protects people from phone fraud and deepfake calls.</p>
+          <p class="card__meta mono"><span>Now</span><span>Pindrop · Principal Software Engineer, AI</span></p>
+          <h3 id="pulse-h">Deepfake and bot detection, live on every&nbsp;call</h3>
+          <p>I’m the technical lead for the real-time deepfake detection engine in Pindrop Pulse. I did its initial design and build: the first version in 2023, and the one that replaced it in 2026. It flags calls where the voice may be AI-cloned, replayed or a bot, so a fraudster posing as someone else can be stopped while the call is still happening.</p>
+          <p class="card__award mono">Pindrop MVP of the year, 2023</p>
           <div class="fact">
             <p class="fact__n">130M+</p>
             <p class="fact__t">calls a year assessed by Pindrop Pulse <a class="src mono" href="https://www.pindrop.com/resources/article/how-pindrop-product-teams-innovated-for-future">Source: Pindrop<span aria-hidden="true"> ↗</span></a></p>
@@ -85,11 +82,11 @@
       <article class="card" aria-labelledby="telapi-h">
         <div class="card__fig">
           <canvas class="viz" data-mode="2" aria-hidden="true"></canvas>
-          <span class="card__figcap mono" aria-hidden="true">One request fans out across its services and comes back as one response</span>
+          <span class="card__figcap mono" aria-hidden="true">~180 services, one point each</span>
         </div>
         <div class="card__body">
           <p class="card__meta mono"><span>2010–2022</span><span>TelAPI → Avaya</span></p>
-          <h3 id="telapi-h">A cloud voice and SMS platform, from the first line of&nbsp;code</h3>
+          <h3 id="telapi-h">TelAPI, from engineer #1 to&nbsp;acquisition</h3>
           <p>Engineer #1, then Chief Architect, of TelAPI, a cloud voice and SMS API platform. Avaya acquired it in 2016 and renamed it Zang; I kept evolving it as architect and engineering manager until 2022.</p>
           <div class="fact">
             <p class="fact__n">~180</p>
@@ -100,54 +97,64 @@
     </div>
   </section>
 
-  <!-- 2. Others' words -->
-  <section class="sec record" data-hue="1" aria-labelledby="record-h">
+  <!-- 2. Others' words, each with the place it is written down -->
+  <section class="sec record" aria-labelledby="record-h">
     <header class="sec__head">
-      <p class="idx mono">02 — Recognition</p>
+      <p class="idx mono">02 — Record</p>
       <h2 id="record-h">On the record.</h2>
+      <p class="sec__lead">Each one links to where it is written&nbsp;down.</p>
     </header>
     <ul class="record__list">
+      <li>
+        <p class="record__k mono">Award · 2023</p>
+        <p class="record__t">Pindrop MVP of the&nbsp;year</p>
+        <p class="record__n">For building the real-time deepfake detection engine in Pindrop Pulse.</p>
+        <a class="src mono" href="https://www.linkedin.com/in/aimatt">LinkedIn<span aria-hidden="true"> ↗</span></a>
+      </li>
       <li>
         <p class="record__k mono">Patent · EU, 2019</p>
         <p class="record__t">Long polling for clustered application load balancing</p>
         <p class="record__n">EU 18213833.9, with three co-inventors.</p>
+        <a class="src mono" href="https://register.epo.org/application?number=EP18213833">European Patent Register<span aria-hidden="true"> ↗</span></a>
       </li>
       <li>
         <p class="record__k mono">Winner · Dec 2024</p>
         <p class="record__t">NVIDIA × LlamaIndex Developer&nbsp;Contest</p>
         <p class="record__n">Plot-o-matic: one prompt to an illustrated story with video, narration and music.</p>
+        <a class="src mono" href="https://developer.nvidia.com/llamaindex-developer-contest">NVIDIA<span aria-hidden="true"> ↗</span></a>
       </li>
       <li>
         <p class="record__k mono">Stack Overflow</p>
         <p class="record__t">Top 0.02% of accounts</p>
         <p class="record__n">About 6.3 million people reached.</p>
+        <a class="src mono" href="https://stackoverflow.com/users/197663">Stack Overflow profile<span aria-hidden="true"> ↗</span></a>
       </li>
     </ul>
   </section>
 
   <!-- 3. Early every time -->
-  <section class="sec early" data-hue="0" aria-labelledby="early-h">
+  <section class="sec early" aria-labelledby="early-h">
     <header class="sec__head">
       <p class="idx mono">03 — Early</p>
       <h2 id="early-h">Early every time.</h2>
+      <p class="sec__lead">The dates say it better than I&nbsp;can.</p>
     </header>
-    <ol class="tl">
+    <ol class="tl" id="tl">
       <li><time class="mono">2009</time><p>An Erlang Chord DHT and a distributed filesystem</p></li>
       <li><time class="mono">2009</time><p>Map-reduce running in the browser</p></li>
       <li><time class="mono">2010</time><p>Engineer #1 on a cloud voice platform, through 2016</p></li>
       <li><time class="mono">2012</time><p>Udacity’s self-driving-car course, CS373</p></li>
       <li><time class="mono">2022</time><p>Production ML in Go, and face recognition in the browser</p></li>
-      <li class="tl__now"><time class="mono">Today</time><p>Production systems built with coding agents<span class="caret" aria-hidden="true"></span></p></li>
+      <li class="tl__now"><time class="mono">Today</time><p>Production systems built with coding agents</p></li>
     </ol>
   </section>
 
   <!-- 4. Every layer -->
-  <section class="sec layers" data-hue="4" aria-labelledby="layers-h">
+  <section class="sec layers" aria-labelledby="layers-h">
     <div class="layers__intro">
       <p class="idx mono">04 — Range</p>
-      <h2 id="layers-h">The whole system, and deep where it matters.</h2>
-      <p class="sec__lead">Architecture, AI and global cloud first. All the way down to radio and circuit boards when the problem needs it.</p>
-      <p class="layers__readout mono" aria-hidden="true"><span id="layer-name">People &amp; org</span></p>
+      <h2 id="layers-h">The whole system, and deep where it&nbsp;matters.</h2>
+      <p class="sec__lead">Architecture, AI and global cloud first. Underneath, every layer down to radio and circuit boards, for when the problem needs&nbsp;it.</p>
     </div>
     <ol class="stack" id="stack">
       <li><span class="stack__l">People &amp; org</span><span class="stack__d mono">Managed engineers, mentoring, ~80 interviews</span></li>
@@ -168,7 +175,7 @@
   </section>
 
   <!-- 5. Multiplier and open source -->
-  <section class="sec more" data-hue="2" aria-labelledby="more-h">
+  <section class="sec more" aria-labelledby="more-h">
     <h2 id="more-h" class="sr">Beyond the day job</h2>
     <div class="more__col">
       <p class="idx mono">05 — Multiplier</p>
@@ -177,21 +184,119 @@
     <div class="more__col">
       <p class="idx mono">06 — Open source</p>
       <ul class="repos">
-        <li><a href="https://github.com/mattwilliamson"><span class="repos__n mono">chordial</span><span class="repos__d">Erlang Chord DHT, 2009</span></a></li>
-        <li><a href="https://github.com/mattwilliamson"><span class="repos__n mono">arduino-sms-alarm</span><span class="repos__d">240★, featured on the Arduino blog</span></a></li>
-        <li><a href="https://github.com/mattwilliamson"><span class="repos__n mono">comfyui-ai-gamedev</span><span class="repos__d">ComfyUI and AI for game dev</span></a></li>
-        <li><a href="https://github.com/mattwilliamson"><span class="repos__n mono">deepdrive</span><span class="repos__d">A ROS 2 robot</span></a></li>
-        <li><a href="https://github.com/mattwilliamson"><span class="repos__n mono">Claude Code plugins</span><span class="repos__d">For coding agents</span></a></li>
+        <li><a href="https://github.com/mattwilliamson/chordial"><span class="repos__n mono">chordial</span><span class="repos__d">Erlang Chord DHT, 2009</span></a></li>
+        <li><a href="https://github.com/mattwilliamson/arduino-sms-alarm"><span class="repos__n mono">arduino-sms-alarm</span><span class="repos__d">240★, featured on the Arduino blog</span></a></li>
+        <li><a href="https://github.com/mattwilliamson/comfyui-ai-gamedev"><span class="repos__n mono">comfyui-ai-gamedev</span><span class="repos__d">ComfyUI and AI for game dev</span></a></li>
+        <li><span class="repos__n mono">Claude Code plugins</span><span class="repos__d">Tools for coding agents</span></li>
       </ul>
     </div>
   </section>
 
-  <!-- 144: the instrument (19), on the page. Far from the Pulse card; music only. -->
+  <!-- 146: hardware, on my own time. A hobby, kept after the career sections and smaller than them -->
+  <section class="sec hw" id="hardware" aria-labelledby="hw-h">
+    <header class="sec__head">
+      <p class="idx mono">07 — Builds</p>
+      <h2 id="hw-h">On my own time.</h2>
+      <p class="sec__lead">Off the clock I build AI projects, design circuit boards, and build drones and&nbsp;robots.</p>
+    </header>
+    <ul class="hw__list">
+      <li class="hw--big" style="--acc-hw: #86a6cf">
+        <div class="hw__fig">
+          <svg class="hw__art" viewBox="0 0 400 300" role="img" aria-labelledby="pom-t">
+          <title id="pom-t">Diagram: one prompt fans out into story, illustrations, video, narration and music, which rejoin into an illustrated story</title>
+          <defs>
+            <linearGradient id="pom-g" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="360" y2="0"><stop offset="0" stop-color="#86a6cf"/><stop offset=".4" stop-color="#72b5aa"/><stop offset=".68" stop-color="#c8a46e"/><stop offset="1" stop-color="#e8955a"/></linearGradient>
+            <pattern id="pom-grid" width="12.5" height="12.5" patternUnits="userSpaceOnUse"><path d="M12.5 0H0V12.5" fill="none" stroke="#fff" stroke-opacity=".045" stroke-width=".6"/></pattern>
+            <radialGradient id="pom-haze" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#72b5aa" stop-opacity=".13"/><stop offset=".55" stop-color="#86a6cf" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+            <filter id="pom-glow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect width="400" height="300" fill="#08090b"/>
+          <rect width="400" height="300" fill="url(#pom-haze)"/>
+          <rect width="400" height="300" fill="url(#pom-grid)"/>
+          <g transform="translate(20 15) scale(.9)">
+          <g class="hw__lanes" fill="none" stroke="url(#pom-g)" stroke-width="1.5" stroke-linecap="round" filter="url(#pom-glow)">
+            <path d="M80 150C110 150 101 78 131 78M243 78C273 78 264 150 294 150"/>
+            <path d="M80 150C110 150 101 114 131 114M243 114C273 114 264 150 294 150"/>
+            <path d="M80 150H131M243 150H294"/>
+            <path d="M80 150C110 150 101 186 131 186M243 186C273 186 264 150 294 150"/>
+            <path d="M80 150C110 150 101 222 131 222M243 222C273 222 264 150 294 150"/>
+          </g>
+          <g class="hw__pulse" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round">
+            <path pathLength="100" d="M80 150C110 150 101 78 131 78H243C273 78 264 150 294 150"/>
+            <path pathLength="100" d="M80 150C110 150 101 114 131 114H243C273 114 264 150 294 150"/>
+            <path pathLength="100" d="M80 150H294"/>
+            <path pathLength="100" d="M80 150C110 150 101 186 131 186H243C273 186 264 150 294 150"/>
+            <path pathLength="100" d="M80 150C110 150 101 222 131 222H243C273 222 264 150 294 150"/>
+          </g>
+          <g class="hw__chips" font-size="12" letter-spacing=".7" text-anchor="middle">
+            <g fill="#0c0e11" stroke="url(#pom-g)" stroke-opacity=".6" stroke-width="1">
+              <rect x="127" y="66" width="120" height="24" rx="12"/><rect x="127" y="102" width="120" height="24" rx="12"/><rect x="127" y="138" width="120" height="24" rx="12"/><rect x="127" y="174" width="120" height="24" rx="12"/><rect x="127" y="210" width="120" height="24" rx="12"/>
+            </g>
+            <g fill="#dfe3e8"><text x="187" y="82.2">STORY</text><text x="187" y="118.2">ILLUSTRATIONS</text><text x="187" y="154.2">VIDEO</text><text x="187" y="190.2">NARRATION</text><text x="187" y="226.2">MUSIC</text></g>
+          </g>
+          <g class="hw__ends" font-size="12.5" letter-spacing=".6" text-anchor="middle">
+            <rect x="10" y="124" width="70" height="52" rx="10" fill="#0d1014" stroke="#86a6cf" stroke-opacity=".85" filter="url(#pom-glow)"/>
+            <rect x="294" y="124" width="96" height="52" rx="10" fill="#120e0b" stroke="#e8955a" stroke-opacity=".85" filter="url(#pom-glow)"/>
+            <text x="45" y="146" fill="#b9cde6">ONE</text><text x="45" y="163" fill="#b9cde6">PROMPT</text>
+            <text x="342" y="146" fill="#f3c19b">ILLUSTRATED</text><text x="342" y="163" fill="#f3c19b">STORY</text>
+          </g>
+          </g>
+          </svg>
+          <span class="hw__y">2024</span>
+        </div>
+        <h3 class="hw__t">Plot-o-matic</h3>
+        <p class="hw__n">One prompt to an illustrated story, with video, narration and music. Won the NVIDIA × LlamaIndex Developer Contest.</p>
+        <p class="hw__links"><a class="src mono" href="https://youtu.be/bo-Xm-McIFc">Video<span aria-hidden="true"> ↗</span></a> <a class="src mono" href="https://github.com/mattwilliamson/Plotomatic">Code<span aria-hidden="true"> ↗</span></a></p>
+      </li>
+      <li class="hw--big" style="--acc-hw: #72b5aa; --tb: .98; --tc: 1.22">
+        <div class="hw__fig">
+          <img class="hw__img" src="assets/hw/deepdrive.webp?v=146e" width="900" height="675" alt="DeepDrive, a low four-wheeled rover with a glowing ring camera on its nose, a lidar and a Jetson computer on its deck" loading="lazy" decoding="async">
+          <span class="hw__tone" aria-hidden="true"></span>
+          <span class="hw__y">2023–24</span>
+        </div>
+        <h3 class="hw__t">DeepDrive</h3>
+        <p class="hw__n">A ROS 2 rover with lidar and a Jetson, and an LLM it talks with.</p>
+        <a class="src mono" href="https://github.com/mattwilliamson/deepdrive">Code<span aria-hidden="true"> ↗</span></a>
+      </li>
+      <li style="--acc-hw: #c8a46e; --tb: 1.04; --tc: 1.34">
+        <div class="hw__fig">
+          <img class="hw__img" src="assets/hw/fennee.webp?v=146e" width="900" height="675" alt="Fennee, a 3D-printed four-legged robot dog in tan and black, standing on a table" loading="lazy" decoding="async">
+          <span class="hw__tone" aria-hidden="true"></span>
+          <span class="hw__y">2023</span>
+        </div>
+        <h3 class="hw__t">Fennee</h3>
+        <p class="hw__n">A 3D-printed robot dog.</p>
+        <a class="src mono" href="https://youtu.be/NxGy5EySv1w">Video<span aria-hidden="true"> ↗</span></a>
+      </li>
+      <li style="--acc-hw: #e8955a; --tb: .76; --tc: 1.2">
+        <div class="hw__fig">
+          <img class="hw__img" src="assets/hw/quadcopter.webp?v=146e" width="640" height="480" alt="A homemade quadcopter with red aluminum arms and four propellers, a toy parrot perched on top" loading="lazy" decoding="async">
+          <span class="hw__tone" aria-hidden="true"></span>
+          <span class="hw__y">2012</span>
+        </div>
+        <h3 class="hw__t">Quadcopter</h3>
+        <p class="hw__n">Built from scratch: hacksawed aluminum, a Wii MotionPlus gyro and MultiWii on Arduino, flown from a PC joystick.</p>
+        <a class="src mono" href="https://youtu.be/wR0TUg2AFl8">Video<span aria-hidden="true"> ↗</span></a>
+      </li>
+      <li style="--acc-hw: #86a6cf; --tb: 1.08; --tc: 1.06">
+        <div class="hw__fig">
+          <img class="hw__img" src="assets/hw/flight-board.webp?v=146e" width="900" height="675" alt="A small purple circuit board marked MultiWii 328 v1.1 with a gyro module, next to a ruler" loading="lazy" decoding="async">
+          <span class="hw__tone" aria-hidden="true"></span>
+          <span class="hw__y">2012</span>
+        </div>
+        <h3 class="hw__t">Flight-control board</h3>
+        <p class="hw__n">A quadcopter flight-control board I designed, and sold on Tindie.</p>
+        <a class="src mono" href="/archive/2012/07/25/custom-quadcopter-control-board/">Build notes</a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 146: the instrument (19), from 144. Music only. -->
   <section class="sec play" id="play" aria-labelledby="play-h">
     <header class="sec__head">
-      <p class="idx mono">07 — Play</p>
+      <p class="idx mono">08 — Play</p>
       <h2 id="play-h">Play the ribbon.</h2>
-      <p class="sec__lead">Low notes on the left, high on the right. Each note sends its own light around the edge of the&nbsp;page.</p>
+      <p class="sec__lead">Low notes on the left, high on the right. Each note leaves its own light on the&nbsp;ribbon.</p>
     </header>
   </section>
   <div class="play__stage">
@@ -216,13 +321,13 @@
     <p class="play__note mono">Notes are synthesized in your browser; nothing is recorded or sent. Ribbon after Matt DesLauriers’ “silk” (Codevember 2015, MIT).</p>
   </div>
 
-  <!-- 6. The end: next steps, and the light comes up -->
+  <!-- 6. The end: the same horizon, the glass comes closer and the light comes up -->
   <section class="end" id="next" aria-labelledby="end-h">
-    <canvas class="horizon horizon--end" id="horizon-end" aria-hidden="true"></canvas>
+    <canvas class="scene scene--end" id="scene-end" aria-hidden="true"></canvas>
     <div class="end__copy">
-      <img class="me" src="assets/matt.webp?v=145a" width="480" height="480" alt="Matt Williamson" loading="lazy" decoding="async">
+      <img class="me" src="assets/matt.webp?v=146b" width="480" height="480" alt="Matt Williamson" loading="lazy" decoding="async">
       <p class="idx mono">Next</p>
-      <h2 id="end-h">The full story, and where to find me.</h2>
+      <h2 id="end-h">The full story, and where to find&nbsp;me.</h2>
       <ul class="next">
         <li><a href="mailto:matt@aimatt.com"><span>matt@aimatt.com</span><span class="next__a" aria-hidden="true">→</span></a></li>
         <li><a href="https://www.linkedin.com/in/aimatt"><span>LinkedIn</span><span class="next__a" aria-hidden="true">→</span></a></li>
@@ -230,8 +335,8 @@
       </ul>
     </div>
     <footer class="foot mono">
-      <span>Matt Williamson · Principal Software Engineer</span>
-      <span>Rhinebeck, NY · <time class="clock">--:--</time> · <a class="foot__old" href="/archive/">Old blog</a></span>
+      <span>Matt Williamson · Principal Software Engineer, AI</span>
+      <span>Rhinebeck, NY · <a class="foot__old" href="/archive/">Old blog</a></span>
     </footer>
   </section>
 </main>
