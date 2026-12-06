@@ -1,6 +1,6 @@
 // 110 · Quiet glass. No dependencies: one shader (glass.js) used four times,
 // plus a handful of small interactions.
-import { makeGlass } from './quiet-glass.js?v=146e';
+import { makeGlass } from './quiet-glass.js?v=146g';
 
 const STILL = document.documentElement.classList.contains('still');
 const PHONE = matchMedia('(max-width: 860px)').matches;
@@ -74,18 +74,17 @@ const phs = [...line.querySelectorAll('.ph')];
 const caps = [...document.querySelectorAll('.cap__p')];
 const figs = [...fig.querySelectorAll('.fig__t')];
 let cur = -1, pinned = 0, closeT = 0;
-const back = document.getElementById('back');   // 146: a plain way back to the opening line
+const HOME = 2;   // 146: one phrase is always lit; the first one (AI) is the resting state, so no Back button
 function open(k) {
   clearTimeout(closeT);
   if (k === cur) return; cur = k;
-  line.classList.toggle('is-open', k > 0);
+  // 146: no dimming; the lit phrase just gets a solid underline in its color
   phs.forEach((b) => { const on = +b.dataset.k === k; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
   caps.forEach((c) => c.classList.toggle('is-on', +c.dataset.k === k));
   figs.forEach((c) => c.classList.toggle('is-on', +c.dataset.k === k));
-  if (back) { back.hidden = k === 0; requestAnimationFrame(() => back.classList.toggle('is-on', k > 0)); }
   H?.weights([k === 1 ? 1 : 0, k === 2 ? 1 : 0, k === 3 ? 1 : 0]);
 }
-open(0);
+pinned = HOME; open(HOME);
 const settle = () => { closeT = setTimeout(() => open(pinned), 260); };
 phs.forEach((b) => {
   const k = +b.dataset.k;
@@ -93,19 +92,15 @@ phs.forEach((b) => {
   b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') settle(); });
   b.addEventListener('focus', () => { stopTour(); open(k); });
   b.addEventListener('blur', settle);
-  b.addEventListener('click', () => { stopTour(); pinned = pinned === k ? 0 : k; open(pinned || (matchMedia('(hover: hover)').matches ? k : 0)); });
+  b.addEventListener('click', () => { stopTour(); pinned = k; open(k); });
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { pinned = 0; open(0); } });
-back?.addEventListener('click', () => { stopTour(); pinned = 0; open(0); });
-// A click anywhere outside the sentence also lets go of a pinned phrase
-document.addEventListener('click', (e) => { if (pinned && !e.target.closest('.ph, .back')) { pinned = 0; open(0); } });
 
 // One slow, unattended pass through the three phrases, so phones and the
 // incurious still see the glass answer. Any interaction ends it for good.
 let tourT = 0, touring = !STILL && !/[?&]notour/.test(location.search);
 function stopTour() { if (!touring) return; touring = false; clearTimeout(tourT); }
 if (touring) {
-  const steps = [1, 2, 3, 0]; let i = 0;
+  const steps = [1, 3, HOME]; let i = 0;
   const next = () => { if (!touring) return; open(steps[i]); i++; if (i < steps.length) tourT = setTimeout(next, 4400); else touring = false; };
   tourT = setTimeout(next, 5600);
   ['wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, () => { if (touring) { stopTour(); open(pinned); } }, { once: true, passive: true }));

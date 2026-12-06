@@ -495,3 +495,5 @@ kbd { font: inherit; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line
 .hw__links { display: flex; gap: 16px; }
 @media (max-width: 600px) { .hw--big .hw__t { font-size: 18px; } }
 .repos li:not(:has(a)) { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+/* 146: one phrase is always lit (AI by default): solid underline in its color, the sentence stays at full strength */
+.ph.is-on { color: color-mix(in srgb, var(--ph) 55%, #fff); background-image: linear-gradient(var(--ph), var(--ph)); background-size: 100% 1.5px; }
