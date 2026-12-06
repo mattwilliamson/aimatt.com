@@ -201,12 +201,14 @@ const line = document.getElementById('line');
 const phs = [...line.querySelectorAll('.ph')];
 const caps = [...document.querySelectorAll('.cap__p')];
 let cur = 0, pinned = 0, closeT = 0, touched = false;
+const back = document.getElementById('back');   // 144: a plain way back to the opening line
 function open(k) {
   clearTimeout(closeT);
   if (k === cur) return; cur = k;
   line.classList.toggle('is-open', k > 0);
   phs.forEach((b) => { const on = +b.dataset.k === k; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
   caps.forEach((c) => c.classList.toggle('is-on', +c.dataset.k === k));
+  if (back) { back.hidden = k === 0; requestAnimationFrame(() => back.classList.toggle('is-on', k > 0)); }
   H1?.weights([k === 1 ? 1 : 0, k === 2 ? 1 : 0, k === 3 ? 1 : 0]);
   edgeHook?.(k);   // 144: the edge light answers too
 }
@@ -221,6 +223,9 @@ phs.forEach((b) => {
   b.addEventListener('click', () => { stopTour(); pinned = pinned === k ? 0 : k; open(pinned || (matchMedia('(hover: hover)').matches ? k : 0)); });
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { pinned = 0; open(0); } });
+back?.addEventListener('click', () => { stopTour(); pinned = 0; open(0); });
+// A click anywhere outside the sentence also lets go of a pinned phrase
+document.addEventListener('click', (e) => { if (pinned && !e.target.closest('.ph, .back')) { pinned = 0; open(0); } });
 
 // One slow, unattended pass through the three phrases, so phones and the
 // incurious still see the sentence open. Any interaction ends it for good.
@@ -354,8 +359,8 @@ let edgeHook = null;
   const toRgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255].map(v => v / 255); };
   const HUE = { pink: toRgb('#ff6fae'), violet: toRgb('#a07bff'), blue: toRgb('#5b93ff'), orange: toRgb('#ffa25e'), teal: toRgb('#4fd3c4') };
   const HUES = [HUE.pink, HUE.violet, HUE.blue, HUE.orange, HUE.teal];   // data-hue index (144: + teal)
-  const PHRASE = [null, HUE.blue, HUE.violet, HUE.orange];          // data-k index
-  const PHRASE2 = [null, HUE.teal, HUE.pink, HUE.pink];             // ...the hue each phrase's light shifts to as it travels
+  const PHRASE = [null, HUE.blue, HUE.violet, HUE.pink];            // data-k index
+  const PHRASE2 = [null, HUE.teal, HUE.pink, HUE.orange];             // ...the hue each phrase's light shifts to as it travels
 
   /* ------------------------------------------------------------------ */
   /* The edge shader (138, with room for five heads at once)             */

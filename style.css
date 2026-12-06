@@ -117,6 +117,24 @@ h1 {
 .line.is-open { color: rgb(170 165 156 / .45); }
 .line.is-open .ph.is-on { color: var(--ink); background-image: linear-gradient(var(--acc), var(--acc)); background-size: 100% 1.5px; }
 .ph:hover { color: #fff; }
+.ph[data-k="1"] { --ph: #6f9fff; }
+.ph[data-k="2"] { --ph: #a888ff; }
+.ph[data-k="3"] { --ph: #ff7fb6; }
+/* 144: each phrase keeps its own color, at rest and when open */
+.ph { background-image: radial-gradient(circle, var(--ph) 0.9px, transparent 1.3px); }
+.ph:hover, .line.is-open .ph.is-on { color: color-mix(in srgb, var(--ph) 55%, #fff); }
+.line.is-open .ph.is-on { background-image: linear-gradient(var(--ph), var(--ph)); }
+.cap__p[data-k="1"] .cap__tag { color: #6f9fff; }
+.cap__p[data-k="2"] .cap__tag { color: #a888ff; }
+.cap__p[data-k="3"] .cap__tag { color: #ff7fb6; }
+.back {
+  margin-top: 10px; padding: 6px 0; font-size: 12px; letter-spacing: .04em; color: var(--ink-3);
+  background: none; border: 0; cursor: pointer; display: inline-flex; gap: 8px; align-items: center;
+  opacity: 0; transform: translateY(4px); transition: opacity .35s var(--ease), transform .35s var(--ease), color .2s;
+}
+.back.is-on { opacity: 1; transform: none; }
+.back:hover { color: var(--ink); }
+.back[hidden] { display: none; }
 
 .cap { display: grid; margin-top: clamp(22px, 3vh, 32px); max-width: 40em; min-height: 5.2em; }
 .cap__p {

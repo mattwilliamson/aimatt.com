@@ -27,8 +27,10 @@ const vec3 ICE   = vec3(0.86, 0.92, 1.0);
 // 144: each card's own light, same cube, equal weight
 const vec3 ROSE  = vec3(1.0, 0.40, 0.62);
 const vec3 TEAL  = vec3(0.28, 0.92, 0.86);
+const vec3 VIOL  = vec3(0.63, 0.48, 1.0);
+const vec3 BLUE  = vec3(0.36, 0.58, 1.0);
 #if MODE == 1
-const vec3 HUEC = vec3(1.0, 0.48, 0.42);     // amber toward rose
+const vec3 HUEC = vec3(0.50, 0.53, 1.0);     // violet toward blue
 #elif MODE == 2
 const vec3 HUEC = TEAL;
 #else
@@ -164,10 +166,10 @@ vec3 inside(vec3 q, vec3 d, float L){
     c += mix(WARM, CREAM, 0.3)*acc*(L/14.0)*W.y*6.0*CORE/B;
   }
 #elif MODE == 1
-  // Pulse: a call's voice, as a filament of light in three planes
+  // Pulse: a call's voice, one waveform of light through the middle of the glass (144: one, not three)
   c += HUEC*gseg(q, d, L, vec3(0.0), 0.6*B)*k*0.35;
-  for (int j = 0; j < 3; j++) {
-    float zp = (float(j) - 1.0)*0.38*B;
+  for (int j = 1; j < 2; j++) {
+    float zp = 0.0;
     float tp = (zp - q.z)/d.z;
     if (tp < 0.0 || tp > L) continue;
     vec2 u = (q + d*tp).xy/B;
@@ -184,8 +186,8 @@ vec3 inside(vec3 q, vec3 d, float L){
     float mid = exp(-u.y*u.y/0.00006)*edge*0.5;
     float lit = bar + mid;
     float front = (j == 1) ? 1.0 : 0.45;
-    vec3 wc = mix(WARM, ROSE, smoothstep(-0.75, 0.8, u.x));   // 144: amber shading to rose along the call
-    c += mix(wc, CREAM, 0.12*front)*lit*front*1.1*(0.6 + 0.4*CORE);
+    vec3 wc = mix(VIOL, BLUE, 0.55);   // 144: one violet-blue, so the amber isn't everywhere
+    c += mix(wc, CREAM, 0.03)*lit*front*0.85*(0.6 + 0.4*CORE);
   }
 #else
   // TelAPI: ~180 services, one point each, on a sphere; requests light them in turn
