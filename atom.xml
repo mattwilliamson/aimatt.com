@@ -2,8 +2,8 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 
   <title><![CDATA[AI Matt]]></title>
-  <link href="http://aimatt.com/atom.xml" rel="self"/>
-  <link href="http://aimatt.com/"/>
+  <link href="/archive/atom.xml" rel="self"/>
+  <link href="/archive/"/>
   <updated>2013-01-24T13:00:25-05:00</updated>
   <id>http://aimatt.com/</id>
   <author>
@@ -15,7 +15,7 @@
   
   <entry>
     <title type="html"><![CDATA[Über l33t coffee coaster]]></title>
-    <link href="http://aimatt.com/2013/01/14/uber-l33t-coffee-coaster/"/>
+    <link href="/archive/2013/01/14/uber-l33t-coffee-coaster/"/>
     <updated>2013-01-14T19:03:00-05:00</updated>
     <id>http://aimatt.com/2013/01/14/uber-l33t-coffee-coaster</id>
     <content type="html"><![CDATA[<p>Got borked PCBs that didn&#8217;t quite work out? Great! Instead of just taking up space, just turn them into useful coasters to protect that <a href="http://www.parnian.com/desk.shtml">Parnian</a> desk of yours.</p>
@@ -38,7 +38,7 @@
   
   <entry>
     <title type="html"><![CDATA[DIY RC Receiver (Serial PPM)]]></title>
-    <link href="http://aimatt.com/2012/08/02/diy-rc-receiver-serial-ppm/"/>
+    <link href="/archive/2012/08/02/diy-rc-receiver-serial-ppm/"/>
     <updated>2012-08-02T17:43:00-04:00</updated>
     <id>http://aimatt.com/2012/08/02/diy-rc-receiver-serial-ppm</id>
     <content type="html"><![CDATA[<p>When I was first getting into multirotors, I didn&#8217;t have an RC transmitter and receiver pair to control a quadcopter with. But I <em>did</em> have a couple <a href="https://www.sparkfun.com/products/8664">XBees</a> and a <a href="http://www.amazon.com/gp/product/B0000AW9RE/ref=as_li_qf_sp_asin_il_tl?ie=UTF8&amp;camp=1789&amp;creative=9325&amp;creativeASIN=B0000AW9RE&amp;linkCode=as2&amp;tag=appdelinc-20">Saitek PC USB Joystick</a>. So, I made my own RC setup and I&#8217;ll show you how.</p>
@@ -153,7 +153,7 @@
   
   <entry>
     <title type="html"><![CDATA[Custom Quadcopter Control Board]]></title>
-    <link href="http://aimatt.com/2012/07/25/custom-quadcopter-control-board/"/>
+    <link href="/archive/2012/07/25/custom-quadcopter-control-board/"/>
     <updated>2012-07-25T18:39:00-04:00</updated>
     <id>http://aimatt.com/2012/07/25/custom-quadcopter-control-board</id>
     <content type="html"><![CDATA[<p>After seeing hobbyist-oriented batch PCB services, such as Sparkfun&#8217;s BatchPCB and Laen&#8217;s OSHPark, I decided instead of squeezing an Arduino Mega and a DFRobotics shield into a plastic food container, I would make my own, compact PCB and send it out to be manufactured. To my dismay, it all worked on the first try!</p>
@@ -266,7 +266,7 @@
   
   <entry>
     <title type="html"><![CDATA[I can program a robotic car]]></title>
-    <link href="http://aimatt.com/2012/05/06/i-completed-udacity-cs373/"/>
+    <link href="/archive/2012/05/06/i-completed-udacity-cs373/"/>
     <updated>2012-05-06T15:25:00-04:00</updated>
     <id>http://aimatt.com/2012/05/06/i-completed-udacity-cs373</id>
     <content type="html"><![CDATA[<p>It&#8217;s official. I now know how to program a robotic car.</p>
@@ -295,7 +295,7 @@
   
   <entry>
     <title type="html"><![CDATA[Arduino Burglar Alarm with SMS]]></title>
-    <link href="http://aimatt.com/2012/05/05/arduino-burglar-alarm-with-sms/"/>
+    <link href="/archive/2012/05/05/arduino-burglar-alarm-with-sms/"/>
     <updated>2012-05-05T11:17:00-04:00</updated>
     <id>http://aimatt.com/2012/05/05/arduino-burglar-alarm-with-sms</id>
     <content type="html"><![CDATA[<p><img class="right" src="https://github.com/mattwilliamson/arduino-sms-alarm/raw/master/action_shots/sms.png" title="SMS Burglar Alert" ></p>

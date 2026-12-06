@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<!--[if IEMobile 7 ]><html class="no-js iem7"><![endif]-->
+<!--[if lt IE 9]><html class="no-js lte-ie8"><![endif]-->
+<!--[if (gt IE 8)|(gt IEMobile 7)|!(IEMobile)|!(IE)]><!--><html class="no-js" lang="en"><!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  <title>DIY RC Receiver (Serial PPM) - AI Matt</title>
+  <meta name="author" content="Matt Williamson">
+
+  
+  <meta name="description" content="When I was first getting into multirotors, I didn&#8217;t have an RC transmitter and receiver pair to control a quadcopter with. But I did have a &hellip;">
+  
+
+  <!-- http://t.co/dKP3o1e -->
+  <meta name="HandheldFriendly" content="True">
+  <meta name="MobileOptimized" content="320">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+  <link rel="canonical" href="/archive/2012/08/02/diy-rc-receiver-serial-ppm">
+  <link href="/archive/favicon.png" rel="icon">
+  <link href="/archive/stylesheets/screen.css" media="screen, projection" rel="stylesheet" type="text/css">
+  <script src="/archive/javascripts/modernizr-2.0.js"></script>
+  <script src="/archive/javascripts/ender.js"></script>
+  <script src="/archive/javascripts/octopress.js" type="text/javascript"></script>
+  <link href="/archive/atom.xml" rel="alternate" title="AI Matt" type="application/atom+xml">
+  <!--Fonts from Google"s Web font directory at http://google.com/webfonts -->
+<link href="http://fonts.googleapis.com/css?family=PT+Serif:regular,italic,bold,bolditalic" rel="stylesheet" type="text/css">
+<link href="http://fonts.googleapis.com/css?family=PT+Sans:regular,italic,bold,bolditalic" rel="stylesheet" type="text/css">
+
+  
+  <script type="text/javascript">
+    var _gaq = _gaq || [];
+    _gaq.push(['_setAccount', 'UA-31446191-1']);
+    _gaq.push(['_trackPageview']);
+
+    (function() {
+      var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+      ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+      var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+    })();
+  </script>
+
+
+</head>
+
+<body   >
+  <header role="banner"><hgroup>
+  <h1><a href="/archive/">AI Matt</a></h1>
+  
+    <h2>Robotics blog</h2>
+  
+</hgroup>
+
+</header>
+  <nav role="navigation"><ul class="subscription" data-subscription="rss">
+  <li><a href="/archive/atom.xml" rel="subscribe-rss" title="subscribe via RSS">RSS</a></li>
+  
+</ul>
+  
+<form action="http://google.com/search" method="get">
+  <fieldset role="search">
+    <input type="hidden" name="q" value="site:aimatt.com" />
+    <input class="search" type="text" name="q" results="0" placeholder="Search"/>
+  </fieldset>
+</form>
+  
+<ul class="main-navigation">
+  <li><a href="/archive/">Blog</a></li>
+  <li><a href="/archive/blog/archives">Archives</a></li>
+</ul>
+
+</nav>
+  <div id="main">
+    <div id="content">
+      <div>
+<article class="hentry" role="article">
+  
+  <header>
+    
+      <h1 class="entry-title">DIY RC Receiver (Serial PPM)</h1>
+    
+    
+      <p class="meta">
+        
+
+
+
+
+
+
+
+
+  
+
+
+<time datetime="2012-08-02T17:43:00-04:00" pubdate data-updated="true">Aug 2<span>nd</span>, 2012</time>
+        
+      </p>
+    
+  </header>
+
+
+<div class="entry-content"><p>When I was first getting into multirotors, I didn&#8217;t have an RC transmitter and receiver pair to control a quadcopter with. But I <em>did</em> have a couple <a href="https://www.sparkfun.com/products/8664">XBees</a> and a <a href="http://www.amazon.com/gp/product/B0000AW9RE/ref=as_li_qf_sp_asin_il_tl?ie=UTF8&amp;camp=1789&amp;creative=9325&amp;creativeASIN=B0000AW9RE&amp;linkCode=as2&amp;tag=appdelinc-20">Saitek PC USB Joystick</a>. So, I made my own RC setup and I&#8217;ll show you how.</p>
+
+<iframe width="640" height="390" src="http://www.youtube.com/embed/wR0TUg2AFl8 " frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+
+
+<h1>History</h1>
+
+<h2>Mark I: Initial Prototype</h2>
+
+<p>My first version was very rudimentary. It was an XBee Series 1 and an Arduino nano on the quadcopter side and on the computer side was the joystick, an <a href="https://www.sparkfun.com/products/9716">FTDI Basic</a> and another XBee. The Ardunio nano was running a simple sketch which took serial commands in the form of 6 bytes in the range of 0-250 and a terminator byte, 254. The sketch interprets each of the first 6 bytes as a value to output on one pin, using the Arduino Servo library. To test it out, I plugged 6 servos into their respective pins and moved the joystick around and pushed buttons.</p>
+
+<h2>Mark II: Out of range kill switch</h2>
+
+<p>The biggest thing I was worried about was stepping on the gas and my quadcopter flying out of range and then off forever, to be found by highway workers, or worse &#8211; seeing on the news that &#8220;some mysterious device fell out of the sky and hit an unsuspecting person in the face&#8221;. So, I added some code to check if the receiver has gotten an update in the last two seconds, and if not, kill the throttle and disarm. It was originally written to auto-land, but I felt that it was too dangerous for both bystanders and the quad itself to have the motors (with <em>blades</em>!) spinning for ~20 seconds after control has been lost.</p>
+
+<h2>Mark III: Sum PPM</h2>
+
+<p>While chatting with some fellas and gals in the freenode #multiwii channel and I heard about &#8220;Sum PPM&#8221;, also known as &#8220;Serial PPM&#8221;. It&#8217;s a version of <a href="http://en.wikipedia.org/wiki/Pulse-position_modulation">Pulse Position Modulation</a>, the PWM protocol used to control a servo. The length of a pulse (how long the line is high) determines the servo&#8217;s position. The range is 1000 microseconds to 2000 microseconds. Which degrees the servo points to for each value is determined by whether it&#8217;s a 180° servo, or a 360° model.</p>
+
+<p>Sum PPM squeeze all of the channels onto one wire instead of one wire for each channel. The first pulse will be for the first channel, the second pulse for the second channel and so on. It knows which channel is which, by having an extra long pulse of 5000 or more microseconds after all the channels have pulsed. The pulse following the long &#8220;sync&#8221; pulse is channel 0. So a full datagram for 4 channels may look something like this:</p>
+
+<pre><code>__-- 1000µs --___-- 1200µs --___-- 2000µs --___-- 1500µs --___-- 5100µs --__
+</code></pre>
+
+<p>The other big difference in this revision is I bought an <a href="https://www.sparkfun.com/products/11113">Arduino pro mini</a> and soldered it directly to an <a href="https://www.sparkfun.com/products/9132">XBee breakout board</a>. This reduced the size by about 4x.</p>
+
+<h2>Mark IV: Deadbug</h2>
+
+<p>I thought this would be the final version. I have a bunch of DIP ATmega328 chips, so I decided to solder one up <a href="http://en.wikipedia.org/wiki/Point-to-point_construction">deadbug</a>-style. It worked great and was much smaller than an Arduino Nano, but looked like&#8230; well, a dead bug! It just kinda hung there inline with the wires and there wasn&#8217;t really a nice way to keep it attached to the frame besides a rubber band. I also globbed it with hot glue to strengthen the connections and prevent shorts.</p>
+
+<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/deadbug.jpg" alt="Deadbug" /></p>
+
+<h2>Mark V: Yes, this many revisions!</h2>
+
+<p>The major difference here is that I decided to switch to using a <a href="https://www.sparkfun.com/products/10822">Roving Networks RN-XV Wifly Module</a>. It fits in an XBee footprint which means I don&#8217;t have to change my receiver at all and I don&#8217;t need the XBee or the FTDI adapter on the laptop. Wifi has similar range to a Series 1 XBee anyway.</p>
+
+<p>Here&#8217;s what the current model looks like:</p>
+
+<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/top.jpg" alt="Receiver Top" /></p>
+
+<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/bottom.jpg" alt="Receiver Bottom" /></p>
+
+<h1>Usage</h1>
+
+<h2>Compatibility</h2>
+
+<p>I have tested it and it works on both <a href="http://www.multiwii.com/">MultiWii</a> and <a href="http://aeroquad.com/">Aeroquad</a> when the configuration is set for Futubu. It looks like this in MultiWii:</p>
+
+<figure class='code'><figcaption><span></span></figcaption><div class="highlight"><table><tr><td class="gutter"><pre class="line-numbers"><span class='line-number'>1</span>
+</pre></td><td class='code'><pre><code class='c'><span class='line'><span class="cp">#define SERIAL_SUM_PPM   ROLL,PITCH,THROTTLE,YAW,AUX1,AUX2,AUX3,AUX4 </span><span class="c1">//For Robe/Hitec/Futaba</span>
+</span></code></pre></td></tr></table></div></figure>
+
+
+<h2>How to make your own</h2>
+
+<p>I am currently considering designing a board which will fit an XBee pin-compatible radio and have a built in microcontroller if there is enough interest. But if you want to make one yourself, you&#8217;ll need:</p>
+
+<ul>
+<li><a href="http://www.amazon.com/gp/product/B0000AW9RE/ref=as_li_qf_sp_asin_il_tl?ie=UTF8&amp;camp=1789&amp;creative=9325&amp;creativeASIN=B0000AW9RE&amp;linkCode=as2&amp;tag=appdelinc-20">Saitek USB Joystick</a></li>
+<li>A <a href="https://www.sparkfun.com/products/10822">Wifly Module</a></li>
+<li>An <a href="https://www.sparkfun.com/products/11113">Arduino pro mini</a></li>
+<li>An <a href="https://www.sparkfun.com/products/9132">XBee explorer</a></li>
+<li>4 pins worth of <a href="https://www.sparkfun.com/products/116">male header strip</a></li>
+<li>The Arduino sketch at from <a href="https://github.com/mattwilliamson/Arduino-RC-Receiver/blob/master/serial_ppm_rx_ino/serial_ppm_rx_ino.ino">my github repo</a></li>
+<li><a href="https://www.sparkfun.com/products/8738">Servo wire</a>, male-end (I think I cut mine off a dead servo)</li>
+<li>Soldering Iron/Solder</li>
+<li>Hot glue gun</li>
+</ul>
+
+
+<p>The pins of the XBee explorer and the Arduino Pro Mini line up perfectly. With the Arduino Mini facing down, put the headers into the serial port (pins GND, VCC, RXI, TXO) and solder them in. I would put the short end of headers into the Arduino side. The pins will be sticking out of the bottom of the Arduino when you are done. This is a good time to upload the serial PPM sketch using an <a href="https://www.sparkfun.com/products/9716">FTDI Basic</a>.</p>
+
+<p>Now, strip the ends of the male side of the servo cable. Then, with the Arduino Mini facing down, solder BLACK into GND on the Arduino, RED to VCC and WHITE to Arduino PIN 9. Make sure the wires are coming out of the bottom of the Arduino. This is so when we hot glue the boards together, the hot glue will hold the cable in place and reduce stress on the solder joints.</p>
+
+<p>Flip the Arduino over. Slide the explorer on the headers, facing up. Make sure GND matches up with GND on both boards. Put some hot glue between the boards to help them stick together. Solder the explorer onto the headers. They are now permanently joined! You should have something like this:</p>
+
+<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/side.jpg" alt="Receiver Bottom" /></p>
+
+<h2>Use it!</h2>
+
+<p>Set up your XBee or WiFly chip and insert it into the receiver. Get the code from <a href="https://github.com/mattwilliamson/Arduino-RC-Receiver/blob/master/joystick.py">joystick.py</a> and make sure the <a href="http://www.pygame.org/install.html">pygame</a> python module is installed.</p>
+
+<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/pluggedin.jpg" alt="Plugged In" /></p>
+
+<p>If you are using a WiFly, make sure you set it up to do Ad-Hoc WiFi network and then connect to it from your computer once it is plugged in. Make sure the following line is uncommented when using a WifFly:</p>
+
+<pre><code>SERIAL_PORT = 'socket://169.254.1.1:2000'
+</code></pre>
+
+<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/wifi.png" alt="Wifi" /></p>
+
+<p>Plug the receiver into your quadcopter. If you are running MultiWii, the signal (white wire) should be connected to <code>DIGITAL 2</code> on an ATmega328 Arduino or <code>DIGITAL 19</code> on a Mega.</p>
+
+<p>Plug in your joystick and run <code>joystick.py</code>. It may take a minute to establish an IP address after connecting and you may see &#8220;no route to host&#8221;. Keep trying until it works. Once it does, you&#8217;ll see the values being sent to the receiver printed out every couple seconds to make sure it&#8217;s still alive. And you should be getting PPM output on your quad.</p>
+
+<p><img src="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/ppm-receiver/console.png" alt="joystick.py" /></p>
+
+<p>The receiver status LED will blink until it begins receiving commands and then will be solid.</p>
+
+<hr />
+
+<p>Hve Fun! Here&#8217;s a few &#8220;flights&#8221; using one of the early versions:</p>
+
+<iframe width="640" height="390" src="http://www.youtube.com/embed/_Q5dbNigOiQ " frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+
+
+<p>Let me know in the comments if designing a custom board for purchase is something you are interested in.</p>
+</div>
+
+
+  <footer>
+    <p class="meta">
+      
+  
+
+<span class="byline author vcard">Posted by <span class="fn">Matt Williamson</span></span>
+
+      
+
+
+
+
+
+
+
+
+  
+
+
+<time datetime="2012-08-02T17:43:00-04:00" pubdate data-updated="true">Aug 2<span>nd</span>, 2012</time>
+      
+
+<span class="categories">
+  
+    <a class='category' href='/archive/categories/arduino/'>Arduino</a>, <a class='category' href='/archive/categories/electronics/'>Electronics</a>, <a class='category' href='/archive/categories/multirotor/'>Multirotor</a>, <a class='category' href='/archive/categories/radio/'>Radio</a>
+  
+</span>
+
+
+    </p>
+    
+      <div class="sharing">
+  
+  <a href="http://twitter.com/share" class="twitter-share-button" data-url="http://aimatt.com/2012/08/02/diy-rc-receiver-serial-ppm/" data-via="ai_matt" data-counturl="http://aimatt.com/2012/08/02/diy-rc-receiver-serial-ppm/" >Tweet</a>
+  
+  
+  
+    <div class="fb-like" data-send="true" data-width="450" data-show-faces="false"></div>
+  
+</div>
+
+    
+    <p class="meta">
+      
+        <a class="basic-alignment left" href="/archive/2012/07/25/custom-quadcopter-control-board/" title="Previous Post: Custom Quadcopter Control Board">&laquo; Custom Quadcopter Control Board</a>
+      
+      
+        <a class="basic-alignment right" href="/archive/2013/01/14/uber-l33t-coffee-coaster/" title="Next Post: Über l33t coffee coaster">Über l33t coffee coaster &raquo;</a>
+      
+    </p>
+  </footer>
+</article>
+
+  <section>
+    <h1>Comments</h1>
+    <div id="disqus_thread" aria-live="polite"><noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+</div>
+  </section>
+
+</div>
+
+<aside class="sidebar">
+  
+    <section>
+  <h1>Recent Posts</h1>
+  <ul id="recent_posts">
+    
+      <li class="post">
+        <a href="/archive/2013/01/14/uber-l33t-coffee-coaster/">Über l33t coffee coaster</a>
+      </li>
+    
+      <li class="post">
+        <a href="/archive/2012/08/02/diy-rc-receiver-serial-ppm/">DIY RC Receiver (Serial PPM)</a>
+      </li>
+    
+      <li class="post">
+        <a href="/archive/2012/07/25/custom-quadcopter-control-board/">Custom Quadcopter Control Board</a>
+      </li>
+    
+      <li class="post">
+        <a href="/archive/2012/05/06/i-completed-udacity-cs373/">I can program a robotic car</a>
+      </li>
+    
+      <li class="post">
+        <a href="/archive/2012/05/05/arduino-burglar-alarm-with-sms/">Arduino Burglar Alarm with SMS</a>
+      </li>
+    
+  </ul>
+</section>
+
+<section>
+  <h1>GitHub Repos</h1>
+  <ul id="gh_repos">
+    <li class="loading">Status updating...</li>
+  </ul>
+  
+  <a href="https://github.com/mattwilliamson">@mattwilliamson</a> on GitHub
+  
+  <script type="text/javascript">
+    $.domReady(function(){
+        if (!window.jXHR){
+            var jxhr = document.createElement('script');
+            jxhr.type = 'text/javascript';
+            jxhr.src = '/archive/javascripts/libs/jXHR.js';
+            var s = document.getElementsByTagName('script')[0];
+            s.parentNode.insertBefore(jxhr, s);
+        }
+
+        github.showRepos({
+            user: 'mattwilliamson',
+            count: 5,
+            skip_forks: true,
+            target: '#gh_repos'
+        });
+    });
+  </script>
+  <script src="/archive/javascripts/github.js" type="text/javascript"> </script>
+</section>
+
+<section>
+    <h1>Stack Overflow</h1>
+    <a href="http://stackexchange.com/users/67565"><img src="http://stackexchange.com/users/flair/67565.png" width="208" height="58" alt="profile for Matt Williamson on Stack Exchange, a network of free, community-driven Q&amp;A sites" title="profile for Matt Williamson on Stack Exchange, a network of free, community-driven Q&amp;A sites"></a>
+</section>
+<section>
+  <h1>Latest Tweets</h1>
+  <ul id="tweets">
+    <li class="loading">Status updating...</li>
+  </ul>
+  <script type="text/javascript">
+    $.domReady(function(){
+      getTwitterFeed("ai_matt", 4, false);
+    });
+  </script>
+  <script src="/archive/javascripts/twitter.js" type="text/javascript"> </script>
+  
+    <a href="http://twitter.com/ai_matt" class="twitter-follow-button" data-show-count="false">Follow @ai_matt</a>
+  
+</section>
+
+
+
+<section class="googleplus">
+  <h1>
+    <a href="https://plus.google.com/115799261479878691613?rel=author">
+      <img src="http://www.google.com/images/icons/ui/gprofile_button-32.png" width="32" height="32">
+      Google+
+    </a>
+  </h1>
+</section>
+
+
+
+  
+</aside>
+
+
+    </div>
+  </div>
+  <footer role="contentinfo"><p>
+  Copyright &copy; 2013 - Matt Williamson -
+  <span class="credit">Powered by <a href="http://octopress.org">Octopress</a></span>
+</p>
+
+</footer>
+  
+
+<script type="text/javascript">
+      var disqus_shortname = 'aimatt';
+      
+        
+        // var disqus_developer = 1;
+        var disqus_identifier = 'http://aimatt.com/2012/08/02/diy-rc-receiver-serial-ppm/';
+        var disqus_url = 'http://aimatt.com/2012/08/02/diy-rc-receiver-serial-ppm/';
+        var disqus_script = 'embed.js';
+      
+    (function () {
+      var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+      dsq.src = 'http://' + disqus_shortname + '.disqus.com/' + disqus_script;
+      (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+    }());
+</script>
+
+
+
+<div id="fb-root"></div>
+<script>(function(d, s, id) {
+  var js, fjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) {return;}
+  js = d.createElement(s); js.id = id;
+  js.src = "//connect.facebook.net/en_US/all.js#appId=212934732101925&xfbml=1";
+  fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));</script>
+
+
+
+
+
+  <script type="text/javascript">
+    (function(){
+      var twitterWidgets = document.createElement('script');
+      twitterWidgets.type = 'text/javascript';
+      twitterWidgets.async = true;
+      twitterWidgets.src = 'http://platform.twitter.com/widgets.js';
+      document.getElementsByTagName('head')[0].appendChild(twitterWidgets);
+    })();
+  </script>
+
+
+
+
+
+  <img SRC="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/nate_kapitanski.png" alt="Nate Kapitanski Miami Florida" width="10" height="10" />
+    <img SRC="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/nathan_kapitanski.png" alt="Nathan Kapitanski Rutland Vermont" width="10" height="10" />
+    <img SRC="https://github.com/mattwilliamson/aimatt.com/raw/gh-pages/images/posts/jammasternate.png" alt="jammasternate" width="10" height="10" />
+</body>
+</html>

@@ -2,8 +2,8 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 
   <title><![CDATA[Category: TelAPI | AI Matt]]></title>
-  <link href="http://aimatt.com/categories/telapi/atom.xml" rel="self"/>
-  <link href="http://aimatt.com/"/>
+  <link href="/archive/categories/telapi/atom.xml" rel="self"/>
+  <link href="/archive/"/>
   <updated>2013-01-24T13:00:25-05:00</updated>
   <id>http://aimatt.com/</id>
   <author>
@@ -15,7 +15,7 @@
   
   <entry>
     <title type="html"><![CDATA[Arduino Burglar Alarm with SMS]]></title>
-    <link href="http://aimatt.com/2012/05/05/arduino-burglar-alarm-with-sms/"/>
+    <link href="/archive/2012/05/05/arduino-burglar-alarm-with-sms/"/>
     <updated>2012-05-05T11:17:00-04:00</updated>
     <id>http://aimatt.com/2012/05/05/arduino-burglar-alarm-with-sms</id>
     <content type="html"><![CDATA[<p><img class="right" src="https://github.com/mattwilliamson/arduino-sms-alarm/raw/master/action_shots/sms.png" title="SMS Burglar Alert" ></p>

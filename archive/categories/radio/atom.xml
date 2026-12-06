@@ -2,8 +2,8 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 
   <title><![CDATA[Category: Radio | AI Matt]]></title>
-  <link href="http://aimatt.com/categories/radio/atom.xml" rel="self"/>
-  <link href="http://aimatt.com/"/>
+  <link href="/archive/categories/radio/atom.xml" rel="self"/>
+  <link href="/archive/"/>
   <updated>2013-01-24T13:00:25-05:00</updated>
   <id>http://aimatt.com/</id>
   <author>
@@ -15,7 +15,7 @@
   
   <entry>
     <title type="html"><![CDATA[DIY RC Receiver (Serial PPM)]]></title>
-    <link href="http://aimatt.com/2012/08/02/diy-rc-receiver-serial-ppm/"/>
+    <link href="/archive/2012/08/02/diy-rc-receiver-serial-ppm/"/>
     <updated>2012-08-02T17:43:00-04:00</updated>
     <id>http://aimatt.com/2012/08/02/diy-rc-receiver-serial-ppm</id>
     <content type="html"><![CDATA[<p>When I was first getting into multirotors, I didn't have an RC transmitter and receiver pair to control a quadcopter with. But I <em>did</em> have a couple <a href="https://www.sparkfun.com/products/8664">XBees</a> and a <a href="http://www.amazon.com/gp/product/B0000AW9RE/ref=as_li_qf_sp_asin_il_tl?ie=UTF8&amp;camp=1789&amp;creative=9325&amp;creativeASIN=B0000AW9RE&amp;linkCode=as2&amp;tag=appdelinc-20">Saitek PC USB Joystick</a>. So, I made my own RC setup and I'll show you how.</p>
