@@ -15,6 +15,7 @@ precision highp float;
 #define MODE ${mode}
 #define STEPS ${q.steps}
 #define SS ${q.ss}
+#define GLASS ${q.glass}
 uniform vec2 R, M;
 uniform float T, HZ, PX, DAWN, IN, ML, CH, SP, PIT, CORE, HOV, B, LANE, FL;
 uniform vec3 W, C;
@@ -310,7 +311,7 @@ void main(){
       col += WARM*ML*lamp*0.04;
     }
 
-#if MODE == 0
+#if MODE == 0 && GLASS
     // "large, real-time systems": traffic runs along lanes into the glass
     float ang = atan(rel.x, rel.y);
     float lane = floor(ang*LANE);
@@ -345,6 +346,7 @@ void main(){
     col += mix(WARM, CREAM, 0.15)*exp(-mq.x*mq.x*9.0 - mq.y*mq.y*1.1)*0.09*CORE*(1.0 + 0.6*W.z)*rise;
   }
 
+#if GLASS
   // ---------------------------------------------------------------- the glass
   vec3 roO = OB*(ro - C);
   vec3 rdO = OB*rd;
@@ -377,6 +379,7 @@ void main(){
   vec2 dq = (p - cp)*C.z/B;
   float gl2 = dot(dq, dq);
   col += WARM*CORE*(0.10*exp(-gl2*2.2) + 0.035*exp(-gl2*0.35))*(1.0 + 0.5*HOV + 0.6*W.z);
+#endif
   vec2 uv = fc/R;
   float vig = smoothstep(1.35, 0.3, length((uv - vec2(0.5, 1.0 - HZ))*vec2(1.0, 1.25)));
   col *= mix(0.55, 1.0, vig);
@@ -406,7 +409,7 @@ export function makeGlass(canvas, opts) {
   let gl;
   try { gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!opts.keep }); } catch (e) { gl = null; }
   if (!gl) return null;
-  const q = { steps: PHONE ? 40 : 64, ss: opts.ss ?? (PHONE ? 2 : 4) };
+  const q = { steps: PHONE ? 40 : 64, ss: opts.ss ?? (PHONE ? 2 : 4), glass: opts.glass === false ? 0 : 1 };
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
   const prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, frag(opts.mode || 0, q)));
