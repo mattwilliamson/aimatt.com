@@ -502,3 +502,6 @@ span.src { border-bottom: 0; }
 span.src:hover { color: var(--ink-3); }
 span.src a { color: inherit; border-bottom: 1px solid var(--line-2); transition: color .25s, border-color .25s; }
 span.src a:hover { color: var(--acc); border-color: var(--acc); }
+
+/* 150: the figure label sits among the trails; a soft dark halo keeps it legible */
+.fig { text-shadow: 0 0 6px #070706, 0 0 14px #070706, 0 0 2px #070706; }

@@ -1,6 +1,8 @@
+// 150 · Call trails (from 146 quiet glass). Hero: call-trails.js; cards and end: quiet glass.
 // 110 · Quiet glass. No dependencies: one shader (glass.js) used four times,
 // plus a handful of small interactions.
 import { makeGlass } from './quiet-glass.js?v=146q';
+import { makeTrails } from './call-trails.js?v=150b';
 
 const STILL = document.documentElement.classList.contains('still');
 const PHONE = matchMedia('(max-width: 860px)').matches;
@@ -20,54 +22,32 @@ const heroHz = () => {
   const bottom = copy.offsetTop + copy.offsetHeight;
   return clamp((bottom + (PHONE ? 150 : 70)) / h, 0.6, 0.86);
 };
+// 150: the point every call passes through, on the horizon
+const pointAt = (w, h) => ({ px: w * (w < 700 ? 0.7 : (w < 1100 ? 0.74 : 0.71)), py: heroHzV * h });
 const heroPlace = ({ w, h }) => {
-  const narrow = w < 700;
-  const Z = snap(narrow ? 15 : 10.5, SP);
-  const b = narrow ? 0.62 : 0.85;
-  const fx = narrow ? 0.72 : (w < 1100 ? 0.76 : 0.74);
-  const X = snap(((fx - 0.5) * w / h) * Z, SP);
-  return { hz: heroHzV, ch: 0.5, sp: SP, b, c: [X, b * Math.sqrt(3), Z], corner: true, yaw: 1.32 + (Math.atan2(X, Z) - 0.367), lanes: 7, core: 1.25 };
+  const hr = hero.getBoundingClientRect(), cr = copy.getBoundingClientRect();
+  return { ...pointAt(w, h), copy: { x: cr.left - hr.left, y: cr.top - hr.top, w: Math.min(cr.width, 900), h: cr.height } };
 };
-const heroSpin = () => (STILL ? 0 : clamp(scrollY / innerHeight, 0, 1.5) * 1.1);
 
 let H = null;
-try { H = makeGlass(document.getElementById('scene'), { mode: 0, still: STILL, phone: PHONE, intro: true, t0: 24, place: heroPlace, spinFn: heroSpin }); } catch (e) { console.warn(e); }
+try { H = makeTrails(document.getElementById('scene'), { still: STILL, phone: PHONE, place: heroPlace }); } catch (e) { console.warn(e); }
 if (!H) document.documentElement.classList.add('no-gl');
 
-// Where the glass stands on screen (CSS px), for the label and the pointer.
-function glassOnScreen() {
-  const r = hero.getBoundingClientRect();
-  const P = heroPlace({ w: r.width, h: r.height });
-  const x = r.width / 2 + (P.c[0] / P.c[2]) * r.height;
-  const foot = P.hz * r.height + (P.ch / P.c[2]) * r.height;
-  const mid = P.hz * r.height - ((P.c[1] - P.ch) / P.c[2]) * r.height;
-  return { x, foot, mid, rad: (P.b * 1.6 / P.c[2]) * r.height };
-}
 const sync = () => {
   heroHzV = heroHz();
   hero.style.setProperty('--hz', (heroHzV * 100).toFixed(2) + '%');
-  const g = glassOnScreen();
-  hero.style.setProperty('--fx', g.x.toFixed(1) + 'px');
-  hero.style.setProperty('--fy', g.foot.toFixed(1) + 'px');
-  hero.style.setProperty('--gx', g.x.toFixed(1) + 'px');
-  // the label sits right of the glass's foot, or left of it when there is no room
+  const r = hero.getBoundingClientRect(), g = pointAt(r.width, r.height);
+  hero.style.setProperty('--fx', g.px.toFixed(1) + 'px');
+  hero.style.setProperty('--fy', (g.py + (r.height * 0.05)).toFixed(1) + 'px');
+  hero.style.setProperty('--gx', g.px.toFixed(1) + 'px');
+  // the label sits right of the point, or left of it when there is no room
   const lw = Math.max(...[...fig.querySelectorAll('.fig__t')].map((t) => t.scrollWidth)) + 80;
-  fig.classList.toggle('fig--left', g.x + lw > hero.clientWidth - 16);
-  H?.draw();
+  fig.classList.toggle('fig--left', g.px + lw > hero.clientWidth - 16);
+  H?.replace();
 };
 sync(); addEventListener('resize', sync);
 document.fonts?.ready.then(sync);
 setTimeout(() => fig.classList.add('is-in'), STILL ? 0 : 900);
-
-if (H && !PHONE) {
-  hero.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    H.pointer(e.clientX, e.clientY, true);
-    const g = glassOnScreen(), r = hero.getBoundingClientRect();
-    H.hover(Math.hypot(e.clientX - r.left - g.x, e.clientY - r.top - g.mid) < g.rad * 1.3);
-  });
-  hero.addEventListener('pointerleave', (e) => { H.pointer(e.clientX, e.clientY, false); H.hover(false); });
-}
 
 const line = document.getElementById('line');
 const phs = [...line.querySelectorAll('.ph')];
@@ -82,7 +62,7 @@ function open(k) {
   phs.forEach((b) => { const on = +b.dataset.k === k; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
   caps.forEach((c) => c.classList.toggle('is-on', +c.dataset.k === k));
   figs.forEach((c) => c.classList.toggle('is-on', +c.dataset.k === k));
-  H?.weights([k === 1 ? 1 : 0, k === 2 ? 1 : 0, k === 3 ? 1 : 0]);
+  H?.weights([k === 1 ? 1 : 0, k === 2 ? 1 : 0]);
 }
 pinned = HOME; open(HOME);
 const settle = () => { closeT = setTimeout(() => open(pinned), 260); };
