@@ -560,3 +560,10 @@ span.src a:hover { color: var(--acc); border-color: var(--acc); }
 /* 167b: an eighth step on the timeline (Tech Fest, 2005); the record's "Also" line */
 @media (min-width: 861px) { .tl { grid-template-columns: repeat(10, 1fr); } }   /* 167f: ten steps */
 .record__also { margin-top: 26px; color: var(--ink-3); font-size: 15px; max-width: 60em; text-wrap: pretty; }
+
+/* 167h: longer range details; keep labels on one line on desktop */
+@media (min-width: 861px) { .stack__l { white-space: nowrap; flex: none; } .stack__d { line-height: 1.6; } }
+
+/* 167i: the old-blog link sits back: dimmer, smaller, no underline */
+.foot .foot__old { color: var(--ink-3); font-size: 11px; text-decoration: none; opacity: .75; }
+.foot .foot__old:hover { color: var(--ink-2); opacity: 1; }
