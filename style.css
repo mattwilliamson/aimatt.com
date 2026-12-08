@@ -592,3 +592,71 @@ span.src a:hover { color: var(--acc); border-color: var(--acc); }
   .repos a, .repos li:not(:has(a)) { flex-direction: column; align-items: flex-start; gap: 4px; }
   .repos__d { text-align: left; }
 }
+
+/* 167o: Open source section removed (Matt 2026-12-08), so section 05 stands alone */
+.more { grid-template-columns: 1fr; }
+.more__big { max-width: 30em; }
+
+/* 167o: a tighter ending. Less dark gap after the ribbon; the Next block rises onto the planet's
+   lower edge; the footer follows the links instead of sinking to the bottom of a full screen */
+.end { margin-top: clamp(24px, 5vh, 64px); min-height: 0; }
+.end__copy { padding-top: calc(19svh + 10px); }
+.foot { margin-top: clamp(36px, 6vh, 64px); }
+@media (max-width: 860px) { .end__copy { padding-top: calc(15svh + 8px); } .foot { margin-top: 36px; } }
+
+/* 167p: the sound toggle is a small speaker icon (its label stays for screen readers), and one quiet
+   line says the ribbon plays (Matt: "they just need a hint to know to tap or click it") */
+.play__stage .hint { display: block; }
+.sound { padding: 0; width: 38px; height: 38px; justify-content: center; gap: 0; }
+.sound .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.controls { gap: 12px 14px; }
+
+/* 167q: an (i) beside the speaker opens a small card: keyboard tip, privacy line, the silk credit,
+   and (once something has been played) the PNG and Clear buttons. Easy to find, still a little secret */
+.info { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 99px; color: var(--ink-2);
+  background: rgb(255 248 238 / .05); box-shadow: inset 0 0 0 1px var(--line-2); transition: background .3s, color .3s, box-shadow .3s; }
+.info:hover, .info:focus-visible { color: var(--ink); background: rgb(255 248 238 / .1); box-shadow: inset 0 0 0 1px rgb(255 248 238 / .3); }
+.info .ico { width: 18px; height: 18px; }
+.ribbon-info { width: min(380px, calc(100vw - 32px)); margin: auto; padding: 22px 22px 20px; border: 0; border-radius: 16px;
+  color: var(--ink-2); background: rgb(16 15 13 / .96); box-shadow: inset 0 0 0 1px var(--line-2), 0 24px 80px rgb(0 0 0 / .6);
+  font-size: 14.5px; line-height: 1.5; text-align: left; }
+.ribbon-info::backdrop { background: rgb(0 0 0 / .45); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+.ribbon-info p + p { margin-top: 10px; }
+.ri__h { color: var(--ink-3); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px; }
+.ri__credit { color: var(--ink-3); font-size: 13px; }
+.ri__credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(171 166 157 / .4); }
+.ribbon-info kbd { font-family: inherit; font-size: 12px; padding: 1px 6px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); }
+.ri__x { position: absolute; top: 10px; right: 12px; width: 32px; height: 32px; border-radius: 99px; color: var(--ink-3); font-size: 20px; line-height: 1; }
+.ri__x:hover { color: var(--ink); background: rgb(255 255 255 / .06); }
+.ribbon-info .keepwrap { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+.ribbon-info .keepwrap[hidden] { display: none; }
+@media (hover: none), (pointer: coarse) { .ribbon-info .kbd-only { display: none; } }
+
+/* 167s: one speaker icon, top right of the ribbon, opens the card (sound is always on: the old
+   mute toggle stays in the DOM for the instrument script, hidden). The nav says Resume (PDF) like
+   the closing links. The headshot sits beside "Next" and the headline, so the ending is shorter */
+.top__pdf { display: inline; }
+@media (max-width: 480px) { .top__pdf { display: none; } }
+.play__stage .instrument { position: static; }
+.play__stage .controls { position: absolute; z-index: 3; top: clamp(8px, 2vh, 24px); right: var(--pad); padding: 0; }
+.play__stage .sound { display: none; }
+.ribbon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 99px; color: var(--ink-2);
+  background: rgb(255 248 238 / .05); box-shadow: inset 0 0 0 1px var(--line-2); transition: background .3s, color .3s, box-shadow .3s; }
+.ribbon-btn:hover, .ribbon-btn:focus-visible { color: var(--ink); background: rgb(255 248 238 / .1); box-shadow: inset 0 0 0 1px rgb(255 248 238 / .3); }
+.ribbon-btn .ico { width: 18px; height: 18px; }
+.play__stage { padding-bottom: 0; }
+.end { margin-top: 0; }
+.end__copy { display: grid; grid-template-columns: auto 1fr; column-gap: clamp(20px, 2.4vw, 36px); align-items: end; }
+.end__copy .me { grid-row: 1 / span 2; margin-bottom: 0; width: clamp(88px, 8vw, 120px); }
+.end__copy .idx { align-self: end; }
+.end__copy h2 { grid-column: 2; }
+.end__copy .next { grid-column: 1 / -1; }
+@media (max-width: 860px) {
+  .end__copy { grid-template-columns: 1fr; }
+  .end__copy .me { grid-row: auto; margin-bottom: 22px; width: 84px; }
+  .end__copy h2 { grid-column: 1; }
+}
+/* 167s: less empty sky between the ribbon and the closing words */
+.stage { height: clamp(260px, 40vh, 440px); }
+.end__copy { padding-top: calc(12svh + 8px); }
+@media (max-width: 860px) { .stage { height: 32svh; min-height: 230px; } .end__copy { padding-top: calc(11svh + 6px); } }

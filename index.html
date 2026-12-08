@@ -25,7 +25,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070706'/%3E%3Crect x='10.5' y='10.5' width='11' height='11' rx='1.5' transform='rotate(45 16 16)' fill='none' stroke='%23f3f0ea' stroke-opacity='.7'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23ffb36a'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=167n">
+<link rel="stylesheet" href="style.css?v=167s">
 <script>
 (function () {
   var d = document.documentElement;
@@ -41,7 +41,7 @@
 <header class="top" id="top-bar">
   <a class="mark" href="#top" aria-label="Matt Williamson, back to top"><span class="mark__glass" aria-hidden="true"></span></a>
   <nav class="top__nav" aria-label="Elsewhere">
-    <a href="matt-williamson-resume.pdf?v=20261208d">Resume</a>
+    <a href="matt-williamson-resume.pdf?v=20261208d">Resume<span class="top__pdf"> (PDF)</span></a>
     <a href="https://github.com/mattwilliamson">GitHub</a>
     <a href="https://www.linkedin.com/in/aimatt">LinkedIn</a>
     <a href="mailto:matt@aimatt.com">Email</a>
@@ -61,7 +61,6 @@
         <p class="cap__p is-on" data-k="2"><span class="cap__tag mono">AI</span>Principal engineer and technical lead for synthetic voice detection in Pindrop Pulse. Pulse assesses 130M+ calls a year and is trusted by 14 of the top 20&nbsp;banks. <span class="src mono">Sources: <a href="https://www.pindrop.com/resources/article/how-pindrop-product-teams-innovated-for-future">calls<span aria-hidden="true"> ↗</span></a> <a href="https://www.pindrop.com/">banks<span aria-hidden="true"> ↗</span></a></span></p>
       </div>
     </div>
-    <a class="cue mono" href="#work"><span>Selected work</span><span class="cue__line" aria-hidden="true"></span></a>
   </section>
 
   <!-- 1. The work: two systems. Pulse drawn as a voice (after 20 signal), TelAPI as calls routed through services (after 67 relay) -->
@@ -191,26 +190,12 @@
       <p class="more__big">I ship 4–6× more with custom AI agents behind human merge and deploy gates. The Claude Code plugins, skills and hooks I write are used across my engineering org, and I co-presented its AI-practices&nbsp;talk.</p>
       <p class="more__sub">Mentor to engineers. Well over 100 interviews&nbsp;run.</p>
     </div>
-    <div class="more__col">
-      <p class="idx mono">06 — Open source</p>
-      <ul class="repos">
-        <li><a href="https://github.com/mattwilliamson/arduino-sms-alarm"><span class="repos__n mono">arduino-sms-alarm</span><span class="repos__d">240 stars, featured on the Arduino blog</span></a></li>
-        <li><a href="https://github.com/mattwilliamson/Google-Maps-Point-in-Polygon"><span class="repos__n mono">Google-Maps-Point-in-Polygon</span><span class="repos__d">Polygon selection on Google Maps, 2010</span></a></li>
-        <li><a href="https://github.com/mattwilliamson/chordial"><span class="repos__n mono">chordial</span><span class="repos__d">Erlang Chord DHT, 2009</span></a></li>
-        <li><a href="https://github.com/mattwilliamson/Browser-Based-Map-Reduce"><span class="repos__n mono">Browser-Based-Map-Reduce</span><span class="repos__d">Map-reduce on visitors’ browsers, 2009</span></a></li>
-        <li><a href="https://github.com/mattwilliamson/comfyui-ai-gamedev"><span class="repos__n mono">comfyui-ai-gamedev</span><span class="repos__d">ComfyUI nodes: 3D assets, Ollama prompts</span></a></li>
-        <li><a href="https://github.com/mattwilliamson/deepdrive"><span class="repos__n mono">deepdrive</span><span class="repos__d">ROS 2 rover: vision, lidar, Jetson</span></a></li>
-        <li><a href="https://github.com/mattwilliamson/deepdrive_motor_controller"><span class="repos__n mono">deepdrive_motor_controller</span><span class="repos__d">ROS 2 motor control (SimpleFOC)</span></a></li>
-        <li><a href="https://github.com/mattwilliamson/Motion-Tracker"><span class="repos__n mono">Motion-Tracker</span><span class="repos__d">Motion tracking with OpenCV, 2010</span></a></li>
-        <li><a href="https://github.com/mattwilliamson?tab=repositories"><span class="repos__n mono">and more</span><span class="repos__d">Erlang, Arduino, Go, robots</span></a></li>
-      </ul>
-    </div>
   </section>
 
   <!-- 146: hardware, on my own time. A hobby, kept after the career sections and smaller than them -->
   <section class="sec hw" id="hardware" aria-labelledby="hw-h">
     <header class="sec__head">
-      <p class="idx mono">07 — Builds</p>
+      <p class="idx mono">06 — Builds</p>
       <h2 id="hw-h">On my own time.</h2>
       <p class="sec__lead">AI projects, apps, circuit boards, drones and&nbsp;robots.</p>
       <p class="hw__swipe mono" aria-hidden="true">Swipe for more →</p>
@@ -322,15 +307,24 @@
           <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path class="w1" d="M13 7.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="w2" d="M15.3 5a7.2 7.2 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="x" d="M13 7.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           <span class="lbl">Sound on</span>
         </button>
-        <p class="hint mono" id="hint"><span class="kbd-hint">Play with <kbd>A</kbd>–<kbd>;</kbd> or a click</span><span class="touch-hint">Tap or swipe the ribbon</span><span class="sep" aria-hidden="true"> · </span><span>synthesized notes, no microphone</span></p>
-        <div class="keepwrap" id="keepwrap" hidden>
-          <button class="keep" id="keep" type="button">Keep what you played <span class="fmt mono">PNG</span></button>
-          <button class="clear" id="clear" type="button">Clear</button>
+        <p class="sr" id="hint">The ribbon plays notes: click or tap it.</p>
+        <button class="ribbon-btn" type="button" popovertarget="ribbon-info" aria-label="About the ribbon: how to play it">
+          <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15.3 5a7.2 7.2 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="ribbon-info" id="ribbon-info" popover role="dialog" aria-labelledby="ri-h">
+          <button class="ri__x" type="button" popovertarget="ribbon-info" popovertargetaction="hide" aria-label="Close">×</button>
+          <p class="ri__h mono" id="ri-h">About the ribbon</p>
+          <p><span class="kbd-hint">Click the ribbon to play it, or use the <kbd>A</kbd>–<kbd>;</kbd> keys, low to high.</span><span class="touch-hint">Tap or swipe across the ribbon to play it.</span></p>
+          <p>Notes are synthesized in your browser. Nothing is recorded or sent.</p>
+          <p class="ri__credit">Ribbon after Matt DesLauriers’ “silk” (<a href="https://github.com/mattdesl/codevember">Codevember 2015</a>, MIT).</p>
+          <div class="keepwrap" id="keepwrap" hidden>
+            <button class="keep" id="keep" type="button">Keep what you played <span class="fmt mono">PNG</span></button>
+            <button class="clear" id="clear" type="button">Clear</button>
+          </div>
         </div>
       </div>
       <p class="sr" aria-live="polite" id="live"></p>
     </div>
-    <p class="play__note mono">Notes are synthesized in your browser; nothing is recorded or sent. Ribbon after Matt DesLauriers’ “silk” (Codevember 2015, MIT).</p>
   </div>
 
   <!-- 6. The end: the same horizon; its light comes up -->
