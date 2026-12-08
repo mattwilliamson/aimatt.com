@@ -581,3 +581,14 @@ span.src a:hover { color: var(--acc); border-color: var(--acc); }
   .stack__beam { display: none; }
   .hw__swipe { display: block; margin-top: 14px; font-size: 11px; color: var(--ink-3); letter-spacing: .06em; }
 }
+
+/* 167n: section 05 is the AI story; footer separators that never dangle; repos stack on phones */
+.more__sub { margin-top: 18px; color: var(--ink-3); font-size: 15px; }
+.foot__r { display: inline-flex; flex-wrap: wrap; gap: 0 .5em; }
+.foot__r > * + *::before { content: "·"; margin-right: .5em; color: var(--ink-3); }
+@media (max-width: 860px) {
+  .foot__r { flex-direction: column; gap: 4px; }
+  .foot__r > * + *::before { content: none; }
+  .repos a, .repos li:not(:has(a)) { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .repos__d { text-align: left; }
+}

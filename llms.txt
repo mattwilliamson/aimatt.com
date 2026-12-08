@@ -11,12 +11,12 @@
 
 ## Recognition
 - Winner, NVIDIA × LlamaIndex Developer Contest (Dec 2024), Plot-o-matic.
-- Hackathon wins at Twilio, TelAPI, NYC Telephony Hackers and Pindrop. Tech Fest 2005 grand prize. Nominated for Avaya's Distinguished Engineer program.
+- Hackathon wins at Twilio, TelAPI, NYC Telephony Hackers and Pindrop. Tech Fest 2006 grand prize. Nominated for Avaya's Distinguished Engineer program.
 
 ## Skills
 - Languages: Go, Python (primary); TypeScript, JavaScript, C, C++, Erlang, SQL, Objective-C.
 - Telecom: SIP, RTP, FreeSWITCH, Kamailio, SIPp, SMPP, SMS, MMS, WebRTC, STIR/SHAKEN.
-- AI: LLM agents, RAG, LlamaIndex, vector databases, embeddings, vLLM, Ollama, ONNX, TFLite, computer vision.
+- AI: LLM agents and tool calling, voice agents (VAD, streaming ASR → LLM → TTS, barge-in), RAG (LlamaIndex, rerankers, hybrid search), embeddings and vector search (FAISS, Chroma, Pinecone), structured outputs, evals, vLLM, Ollama, ONNX and TFLite inference, image LoRAs, computer vision.
 - Platform: Kubernetes, AWS, GCP, gRPC, RabbitMQ, NATS, Redis, Spanner, BigQuery, real-time stream processing.
 - On my own time: robots (ROS 2, SLAM, motor control), circuit boards, drones and microcontrollers.
 
