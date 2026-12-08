@@ -1,0 +1,15 @@
+/* TEAM */
+Built by: Matt Williamson
+Role: Principal Software Engineer
+Site: https://aimatt.com
+Contact: https://aimatt.com/#next
+From: Rhinebeck, NY
+
+/* THANKS */
+Ribbon after Matt DesLauriers' "silk" (Codevember 2015, MIT).
+
+/* SITE */
+Standards: HTML, CSS, WebGL2
+Built with: a text editor, a GPU box and custom AI agents
+Fonts: Inter, Geist Mono
+Since: 2012

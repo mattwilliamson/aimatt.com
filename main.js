@@ -200,3 +200,7 @@ if (new URLSearchParams(location.search).has('gl')) {
   el.textContent = `${g ? (d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER)) : 'no webgl2'} · highp ${hp ? hp.precision : '?'} · hero ${H ? 'ok' : 'failed'} · ${devicePixelRatio}x`;
   document.body.append(el);
 }
+
+// 167k: a note for whoever opens the console
+console.log('%cHi, fellow engineer.%c\nThe planet is a hand-written WebGL2 shader, no libraries. The ribbon near the bottom plays notes: try the A–; keys.\nhumans.txt and llms.txt are here too. Say hi: https://aimatt.com/#next',
+  'font: 600 15px Inter, system-ui, sans-serif; color: #e8a46a', 'font: 12px ui-monospace, monospace; color: #aba69d');

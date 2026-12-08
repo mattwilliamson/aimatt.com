@@ -1,0 +1,28 @@
+# Matt Williamson
+
+> Principal Software Engineer. I build the always-on, real-time systems that run AI at massive scale: telecom, backend and AI. Rhinebeck, NY. Contact: https://aimatt.com/#next
+
+## Now
+- Pindrop, Principal Software Engineer (Staff 2022–2024, Principal 2024–). Technical lead for the real-time synthetic voice detection engine in Pindrop Pulse. Designed and built the first engine in 2023, and in 2026 a second that runs alongside it. Pindrop MVP of the year, 2023. Pindrop Pulse assesses 130M+ calls a year (Pindrop's public figure).
+
+## Before
+- TelTech Systems / TelAPI, 2010–2016: engineer #1 and Chief Architect (from 2012) of TelAPI, a Twilio-style cloud voice and SMS platform. Moved it from a Python monolith to Go and gRPC microservices on Kubernetes (~2014–15).
+- Avaya (TelAPI acquired in 2016, renamed Zang), 2016–2022: architect and engineering manager (team of 10). ~180 Go/gRPC microservices on geo-redundant Kubernetes; real-time speech AI on live calls. EU patent 18213833.9, "Long polling for clustered application load balancing".
+
+## Recognition
+- Winner, NVIDIA × LlamaIndex Developer Contest (Dec 2024), Plot-o-matic.
+- Hackathon wins at Twilio, TelAPI, NYC Telephony Hackers and Pindrop. Tech Fest 2005 grand prize. Nominated for Avaya's Distinguished Engineer program.
+
+## Skills
+- Languages: Go, Python (primary); TypeScript, JavaScript, C, C++, Erlang, SQL, Objective-C.
+- Telecom: SIP, RTP, FreeSWITCH, Kamailio, SIPp, SMPP, SMS, MMS, WebRTC, STIR/SHAKEN.
+- AI: LLM agents, RAG, LlamaIndex, vector databases, embeddings, vLLM, Ollama, ONNX, TFLite, computer vision.
+- Platform: Kubernetes, AWS, GCP, gRPC, RabbitMQ, NATS, Redis, Spanner, BigQuery, real-time stream processing.
+- On my own time: robots (ROS 2, SLAM, motor control), circuit boards, drones and microcontrollers.
+
+## Links
+- [Website](https://aimatt.com/)
+- [Resume (PDF)](https://aimatt.com/matt-williamson-resume.pdf)
+- [LinkedIn](https://www.linkedin.com/in/aimatt)
+- [GitHub](https://github.com/mattwilliamson)
+- [Old blog](https://aimatt.com/archive/)

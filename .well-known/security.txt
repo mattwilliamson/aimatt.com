@@ -1,0 +1,4 @@
+Contact: https://aimatt.com/#next
+Expires: 2027-12-31T00:00:00Z
+Preferred-Languages: en
+Canonical: https://aimatt.com/.well-known/security.txt

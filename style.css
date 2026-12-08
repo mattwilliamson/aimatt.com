@@ -567,3 +567,17 @@ span.src a:hover { color: var(--acc); border-color: var(--acc); }
 /* 167i: the old-blog link sits back: dimmer, smaller, no underline */
 .foot .foot__old { color: var(--ink-3); font-size: 11px; text-decoration: none; opacity: .75; }
 .foot .foot__old:hover { color: var(--ink-2); opacity: 1; }
+
+/* 167j: the ribbon is an easter egg: no heading, no key row, no hint. Ribbon, sound and save stay */
+.sec.play { padding: clamp(40px, 8vh, 96px) 0 0; min-height: 0; }
+.play__stage .keys, .play__stage .hint { display: none; }
+
+/* 167k: Record is three cards now (Stack Overflow moved into the Also line) */
+@media (min-width: 861px) { .record__list { grid-template-columns: repeat(3, 1fr); } }
+.record__also a { color: inherit; text-decoration: underline; text-decoration-color: rgb(171 166 157 / .35); text-underline-offset: 3px; }
+/* 167l: phones: no beam through the Range labels; a swipe cue on the Builds row */
+.hw__swipe { display: none; }
+@media (max-width: 860px) {
+  .stack__beam { display: none; }
+  .hw__swipe { display: block; margin-top: 14px; font-size: 11px; color: var(--ink-3); letter-spacing: .06em; }
+}
