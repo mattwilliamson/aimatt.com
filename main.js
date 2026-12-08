@@ -1,6 +1,8 @@
+// 167 · 165 (154 + 159 hero) with the hero planet, seen from below, as the closing scene.
 // 110 · Quiet glass. No dependencies: one shader (glass.js) used four times,
 // plus a handful of small interactions.
-import { makeGlass } from './quiet-glass.js?v=146s';
+import { makeGlass as makeHero } from './hero-glass.js?v=167a';   // 165: 159's quiet-embedding hero
+import { pulseViz, relayViz, trail, beam, traces } from './sections.js?v=167a';
 
 const STILL = document.documentElement.classList.contains('still');
 const PHONE = matchMedia('(max-width: 860px)').matches;
@@ -8,71 +10,52 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const snap = (v, s) => Math.round(v / s) * s;
 
 /* ------------------------------------------------------------------ */
-/* Hero: the sentence, and the glass that answers it                   */
+/* Hero (165): 159's quiet embedding. Its own shader, hero-glass.js     */
 /* ------------------------------------------------------------------ */
 const hero = document.querySelector('.hero');
 const copy = document.querySelector('.hero__copy');
-const fig = document.getElementById('fig');
-const SP = 0.12;
-let heroHzV = 0.66;
+const SP = 0.085;   // 156: tighter grid; the camera looks a little down onto the planet
+const END_SP = 0.12;   // 164: the closing horizon keeps 154's own grid
+const RP = +(new URLSearchParams(location.search).get('rp') || 14);   // 156: planet radius (try ?rp=8 or ?rp=30)
+let heroHzV = 0.7;
 const heroHz = () => {
   const h = hero.getBoundingClientRect().height;
   const bottom = copy.offsetTop + copy.offsetHeight;
-  return clamp((bottom + (PHONE ? 150 : 70)) / h, 0.6, 0.86);
+  return clamp((bottom + (PHONE ? 110 : 64)) / h, 0.62, 0.86);
 };
+// The light rests a little right of center, under the open part of the screen, away from the words.
+const glowX = (w) => (w < 700 ? 0.6 : 0.64);
 const heroPlace = ({ w, h }) => {
-  const narrow = w < 700;
-  const Z = snap(narrow ? 15 : 10.5, SP);
-  const b = narrow ? 0.62 : 0.85;
-  const fx = narrow ? 0.72 : (w < 1100 ? 0.76 : 0.74);
-  const X = snap(((fx - 0.5) * w / h) * Z, SP);
-  return { hz: heroHzV, ch: 0.5, sp: SP, b, c: [X, b * Math.sqrt(3), Z], corner: true, yaw: 1.32 + (Math.atan2(X, Z) - 0.367), lanes: 7, core: 1.25 };
+  const Z = 10;
+  const X = ((glowX(w) - 0.5) * w / h) * Z;
+  const ch = PHONE ? 0.62 : 0.5;
+  // 156: tip the camera down by the planet's dip, so the top of its limb sits where the flat horizon was
+  // 165b: the canvas runs past the bottom of the first screen, so place the horizon in hero pixels
+  return { hz: heroHzV * hero.clientHeight / h, ch, sp: SP, b: 0.85, c: [X, 0, Z], corner: false, yaw: 0, lanes: 7, core: 1, pitch: Math.acos(RP / (RP + ch)) };
 };
-const heroSpin = () => (STILL ? 0 : clamp(scrollY / innerHeight, 0, 1.5) * 1.1);
 
 let H = null;
-try { H = makeGlass(document.getElementById('scene'), { mode: 0, glass: false, ss: 1, still: STILL, phone: PHONE, intro: true, t0: 24, place: heroPlace, spinFn: heroSpin }); } catch (e) { console.warn(e); }
+try { H = makeHero(document.getElementById('scene'), { mode: 3, planet: 'embed', rp: RP, still: STILL, phone: PHONE, dprCap: PHONE ? 1.25 : 2, intro: true, t0: 24, place: heroPlace }); } catch (e) { console.warn(e); }
 if (!H) document.documentElement.classList.add('no-gl');
 
-// Where the glass stands on screen (CSS px), for the label and the pointer.
-function glassOnScreen() {
-  const r = hero.getBoundingClientRect();
-  const P = heroPlace({ w: r.width, h: r.height });
-  const x = r.width / 2 + (P.c[0] / P.c[2]) * r.height;
-  const foot = P.hz * r.height + (P.ch / P.c[2]) * r.height;
-  const mid = P.hz * r.height - ((P.c[1] - P.ch) / P.c[2]) * r.height;
-  return { x, foot, mid, rad: (P.b * 1.6 / P.c[2]) * r.height };
-}
 const sync = () => {
   heroHzV = heroHz();
   hero.style.setProperty('--hz', (heroHzV * 100).toFixed(2) + '%');
-  const g = glassOnScreen();
-  hero.style.setProperty('--fx', g.x.toFixed(1) + 'px');
-  hero.style.setProperty('--fy', g.foot.toFixed(1) + 'px');
-  hero.style.setProperty('--gx', g.x.toFixed(1) + 'px');
-  // the label sits right of the glass's foot, or left of it when there is no room
-  const lw = Math.max(...[...fig.querySelectorAll('.fig__t')].map((t) => t.scrollWidth)) + 80;
-  fig.classList.toggle('fig--left', g.x + lw > hero.clientWidth - 16);
+  hero.style.setProperty('--gx', (glowX(hero.clientWidth) * 100).toFixed(1) + '%');
   H?.draw();
 };
 sync(); addEventListener('resize', sync);
 document.fonts?.ready.then(sync);
-setTimeout(() => fig.classList.add('is-in'), STILL ? 0 : 900);
 
+// the pointer is still a small lamp held over the floor (desktop)
 if (H && !PHONE) {
-  hero.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    H.pointer(e.clientX, e.clientY, true);
-    const g = glassOnScreen(), r = hero.getBoundingClientRect();
-    H.hover(Math.hypot(e.clientX - r.left - g.x, e.clientY - r.top - g.mid) < g.rad * 1.3);
-  });
-  hero.addEventListener('pointerleave', (e) => { H.pointer(e.clientX, e.clientY, false); H.hover(false); });
+  hero.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') H.pointer(e.clientX, e.clientY, true); });
+  hero.addEventListener('pointerleave', (e) => H.pointer(e.clientX, e.clientY, false));
 }
 
 const line = document.getElementById('line');
 const phs = [...line.querySelectorAll('.ph')];
 const caps = [...document.querySelectorAll('.cap__p')];
-const figs = [...fig.querySelectorAll('.fig__t')];
 let cur = -1, pinned = 0, closeT = 0;
 const HOME = 2;   // 146: one phrase is always lit; the first one (AI) is the resting state, so no Back button
 function open(k) {
@@ -81,8 +64,8 @@ function open(k) {
   // 146: no dimming; the lit phrase just gets a solid underline in its color
   phs.forEach((b) => { const on = +b.dataset.k === k; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
   caps.forEach((c) => c.classList.toggle('is-on', +c.dataset.k === k));
-  figs.forEach((c) => c.classList.toggle('is-on', +c.dataset.k === k));
-  H?.weights([k === 1 ? 1 : 0, k === 2 ? 1 : 0, k === 3 ? 1 : 0]);
+  // 154: the horizon light leans toward the lit phrase's own color
+  H?.weights([k === 1 ? 1 : 0, k === 2 ? 1 : 0, 0]);
 }
 pinned = HOME; open(HOME);
 const settle = () => { closeT = setTimeout(() => open(pinned), 260); };
@@ -111,25 +94,10 @@ const kq = /[?&]k=(\d)/.exec(location.search); if (kq) { stopTour(); pinned = +k
 /* ------------------------------------------------------------------ */
 /* Work cards: the same glass, a different light inside                */
 /* ------------------------------------------------------------------ */
-const cardPlace = () => {
-  const Z = 4.7, b = 0.5, FL = 2.05;
-  const CH = b + Z * Math.tan(0.2);
-  return { hz: 0.56, ch: CH, sp: 0.1, b, c: [0, b, Z], corner: false, yaw: 0.62, pitch: Math.atan((CH - b) / Z), fl: FL, lanes: 9, core: 1 };
-};
+// 154: Pulse gets 20 signal's look (a voice, as a spectrum over a waterfall);
+// TelAPI gets 67 relay's (a call routed hop to hop through ~180 services).
 document.querySelectorAll('canvas.viz').forEach((c) => {
-  let G = null;
-  try { G = makeGlass(c, { mode: +c.dataset.mode, still: STILL, phone: PHONE, t0: 30 + +c.dataset.mode * 7, place: cardPlace, dprCap: PHONE ? 1.5 : 1.75, ss: PHONE ? 1 : 4 }); } catch (e) { console.warn(e); }
-  if (!G) return;
-  G.st.spinV = 0.05;
-  const card = c.closest('.card');
-  card.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    const r = c.getBoundingClientRect();
-    G.st.tiltT = [((e.clientX - r.left) / r.width - 0.5) * 0.6, 0];
-    if (STILL) { G.st.tilt = [...G.st.tiltT]; G.draw(); }
-  });
-  card.addEventListener('pointerenter', () => G.hover(true));
-  card.addEventListener('pointerleave', () => { G.st.tiltT = [0, 0]; G.hover(false); if (STILL) { G.st.tilt = [0, 0]; G.draw(); } });
+  try { (+c.dataset.mode === 1 ? pulseViz : relayViz)(c, { still: STILL, phone: PHONE }); } catch (e) { console.warn(e); }
 });
 
 /* ------------------------------------------------------------------ */
@@ -160,7 +128,7 @@ if (!STILL) {
   document.querySelectorAll('.rv').forEach((el) => io.observe(el));
 }
 
-// Timeline: the line of light walks along to "Today"
+// Timeline: the line of light walks along to "Today" (154: drawn as a long-exposure trail, sections.js)
 const tl = document.getElementById('tl');
 const tlProgress = () => {
   if (STILL) { tl.style.setProperty('--tl', 1); return; }
@@ -187,21 +155,26 @@ function scanStack() {
 }
 addEventListener('scroll', scanStack, { passive: true });
 
+// 154: one favorite per section, each quieter than its source
+try { trail(tl, { still: STILL, phone: PHONE }); } catch (e) { console.warn(e); }
+try { beam(stack, { still: STILL }); } catch (e) { console.warn(e); }
+try { traces(document.getElementById('hardware'), document.querySelector('.hw__list'), { still: STILL }); } catch (e) { console.warn(e); }
+
 /* ------------------------------------------------------------------ */
 /* The end: the same horizon. The glass comes closer, the light comes up */
 /* ------------------------------------------------------------------ */
 const end = document.querySelector('.end');
 const dawn = () => clamp(1 - end.getBoundingClientRect().top / (innerHeight * 0.9), 0, 1);
-const endPlace = ({ w, h, dawn: d }) => {
-  const narrow = w < 700;
-  const Z = snap(narrow ? 11 : 8.4, SP), b = 0.85;
-  const X = snap((narrow ? 0 : 0.17 * w / h) * Z, SP);
-  return { hz: narrow ? 0.76 : 0.7, ch: 0.5, sp: SP, b, c: [X, b * Math.sqrt(3), Z], corner: true, yaw: 1.1, lanes: 9, core: 1 + 0.6 * d };
+// 167: the end is the hero's planet seen from below. The same shader draws it as at the top, and the
+// canvas is flipped (CSS), so its underside hangs over the closing words and its lit edge arcs above them.
+const endPlace = ({ w, h }) => {
+  const ch = PHONE ? 0.62 : 0.5;
+  return { hz: PHONE ? 0.8 : 0.72, ch, sp: SP, b: 0.85, c: [((0.5 - 0.5) * w / h) * 10, 0, 10], corner: false, yaw: 0, lanes: 7, core: 1, pitch: Math.acos(RP / (RP + ch)) };
 };
 let E = null;
-try { E = makeGlass(document.getElementById('scene-end'), { mode: 0, still: STILL, phone: PHONE, t0: 61, dawn: STILL ? 1 : dawn(), dawnFn: dawn, place: endPlace }); } catch (e) { console.warn(e); }
+try { E = makeHero(document.getElementById('scene-end'), { mode: 3, planet: 'embed', rp: RP, still: STILL, phone: PHONE, dprCap: PHONE ? 1.25 : 2, t0: 61, place: endPlace }); } catch (e) { console.warn(e); }
 if (E && STILL) { E.st.dawn = 1; E.draw(); }
-if (E && !PHONE) {
+if (false) {
   end.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') E.pointer(e.clientX, e.clientY, true); });
   end.addEventListener('pointerleave', (e) => E.pointer(e.clientX, e.clientY, false));
 }
@@ -215,4 +188,15 @@ if (E && !PHONE) {
     new IntersectionObserver(([e]) => { if (e.isIntersecting) loadRibbon(); }, { rootMargin: '150% 0px 150% 0px' }).observe(stageEl);
     stageEl.addEventListener('focusin', loadRibbon);
   }
+}
+
+// 165c: ?gl shows which graphics chip drew the hero (for checking phones)
+if (new URLSearchParams(location.search).has('gl')) {
+  const g = document.createElement('canvas').getContext('webgl2');
+  const d = g?.getExtension('WEBGL_debug_renderer_info');
+  const hp = g?.getShaderPrecisionFormat(g.FRAGMENT_SHADER, g.HIGH_FLOAT);
+  const el = document.createElement('p');
+  el.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;margin:0;padding:6px 8px;font:11px/1.4 monospace;background:#000c;color:#cfc8bc;border-radius:4px;max-width:90vw';
+  el.textContent = `${g ? (d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER)) : 'no webgl2'} · highp ${hp ? hp.precision : '?'} · hero ${H ? 'ok' : 'failed'} · ${devicePixelRatio}x`;
+  document.body.append(el);
 }

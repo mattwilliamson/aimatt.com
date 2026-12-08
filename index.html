@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070706'/%3E%3Crect x='10.5' y='10.5' width='11' height='11' rx='1.5' transform='rotate(45 16 16)' fill='none' stroke='%23f3f0ea' stroke-opacity='.7'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23ffb36a'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=146s">
+<link rel="stylesheet" href="style.css?v=167a">
 <script>
 (function () {
   var d = document.documentElement;
@@ -18,7 +18,7 @@
   d.className += rm ? ' still' : ' moving';
 })();
 </script>
-<script type="module" src="main.js?v=146s"></script>
+<script type="module" src="main.js?v=167a"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
@@ -30,11 +30,10 @@
     <a href="https://www.linkedin.com/in/aimatt">LinkedIn</a>
     <a href="mailto:matt@aimatt.com">Email</a>
   </nav>
-  <p class="top__where mono">Rhinebeck, NY</p>
 </header>
 
 <main>
-  <!-- The first screen: one sentence over the floor and horizon; no object (146s) -->
+  <!-- The first screen: one sentence over 159's embedding planet, its limb the only light -->
   <section class="hero" id="top" aria-labelledby="name">
     <canvas class="scene" id="scene" aria-hidden="true"></canvas>
     <div class="hero__copy">
@@ -46,11 +45,10 @@
         <p class="cap__p is-on" data-k="2"><span class="cap__tag mono">AI</span>Principal engineer and technical lead for deepfake detection in Pindrop Pulse, which guards 130M+ calls a year and is trusted by 14 of the top 20&nbsp;banks. <span class="src mono">Sources: <a href="https://www.pindrop.com/resources/article/how-pindrop-product-teams-innovated-for-future">calls<span aria-hidden="true"> ↗</span></a> <a href="https://www.pindrop.com/">banks<span aria-hidden="true"> ↗</span></a></span></p>
       </div>
     </div>
-    <p class="fig mono" id="fig" aria-hidden="true"><span class="fig__k">Fig.</span> <span class="fig__t" data-k="1">Many parts, one system</span><span class="fig__t" data-k="2">The AI, inside</span></p>
     <a class="cue mono" href="#work"><span>Selected work</span><span class="cue__line" aria-hidden="true"></span></a>
   </section>
 
-  <!-- 1. The work: two systems, equal weight, the same glass -->
+  <!-- 1. The work: two systems. Pulse drawn as a voice (after 20 signal), TelAPI as calls routed through services (after 67 relay) -->
   <section class="sec work" id="work" aria-labelledby="work-h">
     <header class="sec__head">
       <p class="idx mono">01 — Work</p>
@@ -137,6 +135,7 @@
     <ol class="tl" id="tl">
       <li><time class="mono">2009</time><p>An Erlang Chord DHT and a distributed filesystem</p></li>
       <li><time class="mono">2009</time><p>Map-reduce running in the browser</p></li>
+      <li><time class="mono">2010</time><p>Point-in-polygon on Google Maps, two years before Google shipped it</p></li>
       <li><time class="mono">2010</time><p>Engineer #1 on a cloud voice platform, through 2016</p></li>
       <li><time class="mono">2012</time><p>Udacity’s self-driving-car course, CS373</p></li>
       <li><time class="mono">2022</time><p>Production ML in Go, and face recognition in the browser</p></li>
@@ -263,16 +262,6 @@
         <p class="hw__n">A 3D-printed robot dog.</p>
         <a class="src mono" href="https://youtu.be/NxGy5EySv1w">Video<span aria-hidden="true"> ↗</span></a>
       </li>
-      <li style="--acc-hw: #e8955a; --tb: .76; --tc: 1.2">
-        <div class="hw__fig">
-          <img class="hw__img" src="assets/hw/quadcopter.webp?v=146p" width="640" height="480" alt="A homemade quadcopter with red aluminum arms and four propellers, a toy parrot perched on top" loading="lazy" decoding="async">
-          <span class="hw__tone" aria-hidden="true"></span>
-          <span class="hw__y">2012</span>
-        </div>
-        <h3 class="hw__t">Quadcopter</h3>
-        <p class="hw__n">Built from scratch: hacksawed aluminum, a Wii MotionPlus gyro and MultiWii on Arduino, flown from a PC joystick.</p>
-        <a class="src mono" href="https://youtu.be/wR0TUg2AFl8">Video<span aria-hidden="true"> ↗</span></a>
-      </li>
       <li style="--acc-hw: #86a6cf; --tb: 1.08; --tc: 1.06">
         <div class="hw__fig">
           <img class="hw__img" src="assets/hw/flight-board.webp?v=146p" width="900" height="675" alt="A small purple circuit board marked MultiWii 328 v1.1 with a gyro module, next to a ruler" loading="lazy" decoding="async">
@@ -316,11 +305,11 @@
     <p class="play__note mono">Notes are synthesized in your browser; nothing is recorded or sent. Ribbon after Matt DesLauriers’ “silk” (Codevember 2015, MIT).</p>
   </div>
 
-  <!-- 6. The end: the same horizon, the glass comes closer and the light comes up -->
+  <!-- 6. The end: the same horizon; its light comes up -->
   <section class="end" id="next" aria-labelledby="end-h">
     <canvas class="scene scene--end" id="scene-end" aria-hidden="true"></canvas>
     <div class="end__copy">
-      <img class="me" src="assets/matt.webp?v=146b" width="480" height="480" alt="Matt Williamson" loading="lazy" decoding="async">
+      <img class="me" src="assets/matt-2026-12-07.webp?v=167a" width="480" height="480" alt="Matt Williamson" loading="lazy" decoding="async">
       <p class="idx mono">Next</p>
       <h2 id="end-h">The full story, and where to find&nbsp;me.</h2>
       <ul class="next">

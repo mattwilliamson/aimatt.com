@@ -503,5 +503,63 @@ span.src:hover { color: var(--ink-3); }
 span.src a { color: inherit; border-bottom: 1px solid var(--line-2); transition: color .25s, border-color .25s; }
 span.src a:hover { color: var(--acc); border-color: var(--acc); }
 
-/* 146s: no glass in the hero, so no figure label */
-.hero .fig { display: none; }
+/* ---------- 154: favorites by section ---------- */
+/* cards draw their own 2D figure; no fallback horizon behind it */
+.card__fig::before { display: none; }
+.card__figcap { z-index: 1; }
+/* Early: the light trail (after 92 long exposure) replaces the plain line of light */
+.tl::after { display: none; }
+.tl__trail { position: absolute; left: 0; width: 100%; top: -40px; height: 80px; pointer-events: none; z-index: 0; }
+.tl li { z-index: 1; }
+.tl li::before { transition: background .6s, box-shadow .6s; }
+.tl li.is-lit::before { box-shadow: inset 0 0 0 1px rgb(243 232 214 / .75); }
+/* Range: a faint beam (after 34 prism stack) behind the rows */
+.stack { position: relative; }
+.stack__beam { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.stack li > span { position: relative; z-index: 1; }
+/* Builds: faint traces (after 38 circuit components) behind the tiles */
+.hw__traces { position: absolute; left: 0; width: 100%; pointer-events: none; z-index: 0; }
+.hw > :not(.hw__traces) { position: relative; z-index: 1; }
+@media (max-width: 860px) {
+  .tl__trail { left: -36.5px; width: 80px; top: 0; height: 100%; }
+}
+
+/* Builds: four tiles since the quadcopter came out (2026-12-07): two rows of two, no odd one out */
+.hw__list li { grid-column: span 3; }
+@media (max-width: 1080px) {
+  .hw__list li:last-child { grid-column: auto; display: flex; }
+  .hw__list li:last-child .hw__fig { grid-row: auto; margin-bottom: 12px; }
+  .hw__list li:last-child > :not(.hw__fig) { grid-column: auto; }
+}
+
+/* ---------- 164: 157's night-planet hero on 154's page ---------- */
+/* no location in the top bar (Matt, 2026-12-07); the links sit at the right, as on the phone */
+.top { grid-template-columns: auto 1fr; }
+.top__nav { justify-self: end; }
+/* 165b: the planet does not stop at the fold. The canvas runs on below the first screen, behind the
+   open space above "Built to run at scale.", and sinks into the page's dark there. On a phone the
+   words fill most of the first screen, so this is where the nearer part of the planet shows at all. */
+.hero { overflow-x: clip; overflow-y: visible; --ext: 20vh; }
+.hero .scene {
+  height: calc(100% + var(--ext));
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--ext) - 6vh), rgb(0 0 0 / .82) calc(100% - var(--ext) * .62), rgb(0 0 0 / .45) calc(100% - var(--ext) * .36), rgb(0 0 0 / .16) calc(100% - var(--ext) * .14), transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - var(--ext) - 6vh), rgb(0 0 0 / .82) calc(100% - var(--ext) * .62), rgb(0 0 0 / .45) calc(100% - var(--ext) * .36), rgb(0 0 0 / .16) calc(100% - var(--ext) * .14), transparent 100%);
+}
+@media (max-width: 860px) { .hero { --ext: 34svh; } }
+/* the footer line, readable over the closing glow (as 155) */
+.foot { font-size: 12.5px; color: var(--ink-2); position: relative; z-index: 1; text-shadow: 0 0 3px #070706, 0 0 10px #070706, 0 0 18px #070706; }
+.foot__old { color: var(--ink-2); text-decoration: underline; text-decoration-color: rgb(171 166 157 / .35); text-underline-offset: 3px; }
+/* 165d: a seventh step on the timeline (point-in-polygon, 2010) */
+@media (min-width: 861px) { .tl { grid-template-columns: repeat(7, 1fr); } }
+
+/* ---------- 167: the closing scene is the hero's planet, seen from below ---------- */
+.end .scene--end {
+  transform: scaleY(-1);   /* the planet hangs from the top; its edge arcs down over the words */
+  /* in the canvas's own frame (before the flip) the planet is at the bottom: fade that edge, so after
+     the flip the section opens softly out of the page above */
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, rgb(0 0 0 / .7) 84%, rgb(0 0 0 / .3) 94%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 70%, rgb(0 0 0 / .7) 84%, rgb(0 0 0 / .3) 94%, transparent 100%);
+}
+.end::before { display: none; }   /* the CSS fallback line would sit at the wrong height */
+.end__copy { padding-top: calc(31svh + 24px); }
+@media (max-width: 860px) { .end__copy { padding-top: calc(23svh + 20px); } }
