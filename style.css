@@ -558,5 +558,5 @@ span.src a:hover { color: var(--acc); border-color: var(--acc); }
 .end__copy { padding-top: calc(31svh + 24px); }
 @media (max-width: 860px) { .end__copy { padding-top: calc(23svh + 20px); } }
 /* 167b: an eighth step on the timeline (Tech Fest, 2005); the record's "Also" line */
-@media (min-width: 861px) { .tl { grid-template-columns: repeat(9, 1fr); } }   /* 167e: nine steps */
+@media (min-width: 861px) { .tl { grid-template-columns: repeat(10, 1fr); } }   /* 167f: ten steps */
 .record__also { margin-top: 26px; color: var(--ink-3); font-size: 15px; max-width: 60em; text-wrap: pretty; }
