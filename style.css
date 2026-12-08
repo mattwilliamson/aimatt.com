@@ -524,13 +524,7 @@ span.src a:hover { color: var(--acc); border-color: var(--acc); }
   .tl__trail { left: -36.5px; width: 80px; top: 0; height: 100%; }
 }
 
-/* Builds: four tiles since the quadcopter came out (2026-12-07): two rows of two, no odd one out */
-.hw__list li { grid-column: span 3; }
-@media (max-width: 1080px) {
-  .hw__list li:last-child { grid-column: auto; display: flex; }
-  .hw__list li:last-child .hw__fig { grid-row: auto; margin-bottom: 12px; }
-  .hw__list li:last-child > :not(.hw__fig) { grid-column: auto; }
-}
+/* Builds: five tiles again with Pocket Sentry (167d): the original layout, two big then three across */
 
 /* ---------- 164: 157's night-planet hero on 154's page ---------- */
 /* no location in the top bar (Matt, 2026-12-07); the links sit at the right, as on the phone */
@@ -564,5 +558,5 @@ span.src a:hover { color: var(--acc); border-color: var(--acc); }
 .end__copy { padding-top: calc(31svh + 24px); }
 @media (max-width: 860px) { .end__copy { padding-top: calc(23svh + 20px); } }
 /* 167b: an eighth step on the timeline (Tech Fest, 2005); the record's "Also" line */
-@media (min-width: 861px) { .tl { grid-template-columns: repeat(8, 1fr); } }
+@media (min-width: 861px) { .tl { grid-template-columns: repeat(9, 1fr); } }   /* 167e: nine steps */
 .record__also { margin-top: 26px; color: var(--ink-3); font-size: 15px; max-width: 60em; text-wrap: pretty; }
