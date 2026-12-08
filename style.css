@@ -660,3 +660,12 @@ span.src a:hover { color: var(--acc); border-color: var(--acc); }
 .stage { height: clamp(260px, 40vh, 440px); }
 .end__copy { padding-top: calc(12svh + 8px); }
 @media (max-width: 860px) { .stage { height: 32svh; min-height: 230px; } .end__copy { padding-top: calc(11svh + 6px); } }
+
+/* Logo (2026-12-08): 02-3 "The M rings down", white wave on the amber baseline */
+.mark { border: 0; border-radius: 9px; }
+.mark svg { width: 32px; height: 32px; display: block; }
+.logo-hero { display: block; width: clamp(180px, 20vw, 300px); margin: 0 0 clamp(12px, 2vh, 22px) -2px; overflow: visible; }
+.moving .logo-hero__draw path { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: logo-draw 2.4s cubic-bezier(.6, 0, .2, 1) .35s forwards; }
+.moving .logo-hero__ghost { opacity: 0; animation: logo-ghost 1.2s ease 2.2s forwards; }
+@keyframes logo-draw { to { stroke-dashoffset: 0; } }
+@keyframes logo-ghost { to { opacity: .18; } }
