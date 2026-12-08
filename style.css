@@ -563,3 +563,6 @@ span.src a:hover { color: var(--acc); border-color: var(--acc); }
 .end::before { display: none; }   /* the CSS fallback line would sit at the wrong height */
 .end__copy { padding-top: calc(31svh + 24px); }
 @media (max-width: 860px) { .end__copy { padding-top: calc(23svh + 20px); } }
+/* 167b: an eighth step on the timeline (Tech Fest, 2005); the record's "Also" line */
+@media (min-width: 861px) { .tl { grid-template-columns: repeat(8, 1fr); } }
+.record__also { margin-top: 26px; color: var(--ink-3); font-size: 15px; max-width: 60em; text-wrap: pretty; }
