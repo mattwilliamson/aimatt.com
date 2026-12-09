@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png?v=logo2">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=168a">
+<link rel="stylesheet" href="style.css?v=190b">
 <script>
 (function () {
   var d = document.documentElement;
@@ -35,7 +35,7 @@
   d.className += rm ? ' still' : ' moving';
 })();
 </script>
-<script type="module" src="main.js?v=167x"></script>
+<script type="module" src="main.js?v=190a"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
@@ -68,7 +68,6 @@
   <!-- 1. The work: two systems. Pulse drawn as a voice (after 20 signal), TelAPI as calls routed through services (after 67 relay) -->
   <section class="sec work" id="work" aria-labelledby="work-h">
     <header class="sec__head">
-      <p class="idx mono">01 — Work</p>
       <h2 id="work-h">Built to run at scale.</h2>
     </header>
 
@@ -81,7 +80,6 @@
           <p class="card__meta mono"><span>Now</span><span>Pindrop · Principal Software Engineer</span></p>
           <h3 id="pulse-h">Synthetic voice and bot detection, live on&nbsp;calls</h3>
           <p>Technical lead for the real-time synthetic voice detection engine in Pindrop Pulse. Designed and built the first engine in 2023, and in 2026 a second that runs alongside it for better accuracy. Flags AI-cloned, replayed and bot voices while the caller is still on the&nbsp;line.</p>
-          <p class="card__award mono">Pindrop MVP of the year, 2023</p>
           <div class="fact">
             <p class="fact__n">130M+</p>
             <p class="fact__t">calls a year assessed by Pindrop Pulse <a class="src mono" href="https://www.pindrop.com/resources/article/how-pindrop-product-teams-innovated-for-future">Source: Pindrop<span aria-hidden="true"> ↗</span></a></p>
@@ -106,10 +104,17 @@
     </div>
   </section>
 
+  <!-- 190: AI practice, right after the work it multiplies -->
+  <section class="sec more" aria-labelledby="more-h">
+    <div class="more__col">
+      <h2 id="more-h">AI, every day.</h2>
+      <p class="more__big">I ship 4–6× more with custom AI agents behind human merge and deploy gates. The Claude Code plugins, skills and hooks I write are used across my engineering org, and I co-presented its AI-practices&nbsp;talk.</p>
+    </div>
+  </section>
+
   <!-- 2. Others' words, each with the place it is written down -->
   <section class="sec record" aria-labelledby="record-h">
     <header class="sec__head">
-      <p class="idx mono">02 — Record</p>
       <h2 id="record-h">On the record.</h2>
     </header>
     <ul class="record__list">
@@ -128,7 +133,7 @@
       <li>
         <p class="record__k mono">Winner · Dec 2024</p>
         <p class="record__t">NVIDIA × LlamaIndex Developer&nbsp;Contest</p>
-        <p class="record__n">Plot-o-matic: one prompt to an illustrated story with video, narration and music.</p>
+        <p class="record__n">Won with Plot-o-matic, one of the builds below.</p>
         <a class="src mono" href="https://developer.nvidia.com/llamaindex-developer-contest">NVIDIA<span aria-hidden="true"> ↗</span></a>
       </li>
     </ul>
@@ -138,7 +143,6 @@
   <!-- 3. Early every time -->
   <section class="sec early" aria-labelledby="early-h">
     <header class="sec__head">
-      <p class="idx mono">03 — Early</p>
       <h2 id="early-h">Early every time.</h2>
       <p class="sec__lead">Building with new tech years before it went&nbsp;mainstream.</p>
     </header>
@@ -146,7 +150,6 @@
       <li><time class="mono">2006</time><p>Live data in the browser while “Ajax” was still brand new. Tech Fest grand prize</p></li>
       <li><time class="mono">2009</time><p>Bet on multi-core with Erlang, and ran map-reduce in the browser</p></li>
       <li><time class="mono">2010</time><p>Point-in-polygon on Google Maps, two years before Google shipped it</p></li>
-      <li><time class="mono">2010</time><p>Designed a Twilio-style voice API as engineer #1; chief architect through its acquisition by Avaya</p></li>
       <li><time class="mono">2011</time><p>Computer vision on the iPhone, scaled on Google’s early App Engine cloud</p></li>
       <li><time class="mono">2012</time><p>Self-driving-car AI from Sebastian Thrun, while he led Google’s car project</p></li>
       <li><time class="mono">2014–15</time><p>Go and gRPC microservices on Kubernetes, months after it went open source</p></li>
@@ -159,98 +162,40 @@
   <!-- 4. Every layer -->
   <section class="sec layers" aria-labelledby="layers-h">
     <div class="layers__intro">
-      <p class="idx mono">04 — Range</p>
       <h2 id="layers-h">The whole system, and deep where it&nbsp;matters.</h2>
       <p class="sec__lead">Telecom, backend and AI first. Every layer below, down to radio and circuit&nbsp;boards.</p>
     </div>
     <ol class="stack" id="stack">
-      <li><span class="stack__l">People &amp; org</span><span class="stack__d mono">Managed a team of 10 engineers, mentoring, 100+ interviews</span></li>
-      <li><span class="stack__l">Languages</span><span class="stack__d mono">Go, Python (primary). TypeScript, JavaScript, C, C++, Erlang, SQL, Objective-C</span></li>
-      <li><span class="stack__l">AI &amp; LLMs</span><span class="stack__d mono">Agents, voice agents, RAG, embeddings, rerankers, hybrid search, FAISS, Chroma, Pinecone, structured outputs, evals, vLLM, Ollama, ONNX, TFLite, image LoRAs</span></li>
-      <li><span class="stack__l">Telecom</span><span class="stack__d mono">SIP, RTP, FreeSWITCH, Kamailio, SIPp, SMPP, SMS, MMS, WebRTC, STIR/SHAKEN</span></li>
-      <li><span class="stack__l">Backend</span><span class="stack__d mono">Django, Celery, gRPC, protobuf, RabbitMQ, NATS, Redis</span></li>
-      <li><span class="stack__l">Stream processing</span><span class="stack__d mono">Real-time audio and media streams, WebSockets, backpressure, soft deadlines, load shedding</span></li>
-      <li><span class="stack__l">Data</span><span class="stack__d mono">Spanner, BigQuery, MySQL, PostgreSQL, Cassandra, DynamoDB, SQLite, BerkeleyDB, vector stores</span></li>
-      <li><span class="stack__l">Cloud &amp; global</span><span class="stack__d mono">Multi-region Kubernetes, AWS, GCP, Terraform, GDPR and data residency</span></li>
-      <li><span class="stack__l">Network</span><span class="stack__d mono">TCP, UDP, raw sockets, HTTP by hand. A degree in network systems</span></li>
-      <li><span class="stack__l">Audio &amp; video</span><span class="stack__d mono">Codecs (Opus, H.264, G.711), jitter buffers, mixing, transcoding, GStreamer, ffmpeg, HLS</span></li>
-      <li><span class="stack__l">Computer vision</span><span class="stack__d mono">OpenCV, YOLO, face recognition, vision-language models</span></li>
-      <li><span class="stack__l">Clients</span><span class="stack__d mono">Web (React), iOS, Android</span></li>
-      <li><span class="stack__l">Robotics</span><span class="stack__d mono">ROS 2, SLAM, perception, kinematics, PID control, Kalman filters (EKF), motor control (FOC)</span></li>
-      <li><span class="stack__l">Radio</span><span class="stack__d mono">SDR, BLE, LoRa, RFM69HW, RFID</span></li>
-      <li><span class="stack__l">Microcontrollers</span><span class="stack__d mono">ATmega (bare Arduino chips), STM32, MSP430, ESP32, RP2040, TI Stellaris</span></li>
-      <li><span class="stack__l">Hardware</span><span class="stack__d mono">PCB design, soldering and board bring-up, firmware flashing, I²C, SPI and UART sensors, flight controllers</span></li>
+      <li><span class="stack__l">People &amp; org</span><span class="stack__d">Managed a team of 10 engineers. Mentoring and 100+ interviews</span></li>
+      <li><span class="stack__l">Languages</span><span class="stack__d">Go and Python first, plus TypeScript, C, C++, Erlang and SQL</span></li>
+      <li><span class="stack__l">AI &amp; LLMs</span><span class="stack__d">Agents and voice agents, RAG and hybrid search, embeddings, evals, local models with vLLM and Ollama</span></li>
+      <li><span class="stack__l">Telecom &amp; media</span><span class="stack__d">SIP, RTP, FreeSWITCH, Kamailio, WebRTC, STIR/SHAKEN. Codecs, jitter buffers, GStreamer, ffmpeg</span></li>
+      <li><span class="stack__l">Real-time backend</span><span class="stack__d">gRPC, RabbitMQ, NATS, Redis. Live audio streams with backpressure, soft deadlines and load shedding</span></li>
+      <li><span class="stack__l">Data &amp; cloud</span><span class="stack__d">Spanner, BigQuery, PostgreSQL, Cassandra. Multi-region Kubernetes on AWS and GCP, with Terraform</span></li>
+      <li><span class="stack__l">Vision &amp; apps</span><span class="stack__d">OpenCV, YOLO, vision-language models. Web (React), iOS and Android</span></li>
+      <li><span class="stack__l">Robots &amp; hardware</span><span class="stack__d">ROS 2, SLAM, Kalman filters, motor control. SDR, BLE, LoRa. STM32, ESP32, RP2040. PCB design and bring-up</span></li>
     </ol>
   </section>
 
-  <!-- 5. Multiplier and open source -->
-  <section class="sec more" aria-labelledby="more-h">
-    <h2 id="more-h" class="sr">Beyond the day job</h2>
-    <div class="more__col">
-      <p class="idx mono">05 — AI, every day</p>
-      <p class="more__big">I ship 4–6× more with custom AI agents behind human merge and deploy gates. The Claude Code plugins, skills and hooks I write are used across my engineering org, and I co-presented its AI-practices&nbsp;talk.</p>
-      <p class="more__sub">Mentor to engineers. Well over 100 interviews&nbsp;run.</p>
-    </div>
-  </section>
 
   <!-- 146: hardware, on my own time. A hobby, kept after the career sections and smaller than them -->
   <section class="sec hw" id="hardware" aria-labelledby="hw-h">
     <header class="sec__head">
-      <p class="idx mono">06 — Builds</p>
       <h2 id="hw-h">On my own time.</h2>
       <p class="sec__lead">AI projects, apps, circuit boards, drones and&nbsp;robots.</p>
       <p class="hw__swipe mono" aria-hidden="true">Swipe for more →</p>
     </header>
     <ul class="hw__list">
-      <li class="hw--big" style="--acc-hw: #86a6cf">
+      <li class="hw--big" style="--acc-hw: var(--acc)">
         <div class="hw__fig">
-          <svg class="hw__art" viewBox="0 0 400 300" role="img" aria-labelledby="pom-t">
-          <title id="pom-t">Diagram: one prompt fans out into story, illustrations, video, narration and music, which rejoin into an illustrated story</title>
-          <defs>
-            <linearGradient id="pom-g" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="360" y2="0"><stop offset="0" stop-color="#86a6cf"/><stop offset=".4" stop-color="#72b5aa"/><stop offset=".68" stop-color="#c8a46e"/><stop offset="1" stop-color="#e8955a"/></linearGradient>
-            <pattern id="pom-grid" width="12.5" height="12.5" patternUnits="userSpaceOnUse"><path d="M12.5 0H0V12.5" fill="none" stroke="#fff" stroke-opacity=".045" stroke-width=".6"/></pattern>
-            <radialGradient id="pom-haze" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#72b5aa" stop-opacity=".13"/><stop offset=".55" stop-color="#86a6cf" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-            <filter id="pom-glow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-          </defs>
-          <rect width="400" height="300" fill="#08090b"/>
-          <rect width="400" height="300" fill="url(#pom-haze)"/>
-          <rect width="400" height="300" fill="url(#pom-grid)"/>
-          <g transform="translate(20 15) scale(.9)">
-          <g class="hw__lanes" fill="none" stroke="url(#pom-g)" stroke-width="1.5" stroke-linecap="round" filter="url(#pom-glow)">
-            <path d="M80 150C110 150 101 78 131 78M243 78C273 78 264 150 294 150"/>
-            <path d="M80 150C110 150 101 114 131 114M243 114C273 114 264 150 294 150"/>
-            <path d="M80 150H131M243 150H294"/>
-            <path d="M80 150C110 150 101 186 131 186M243 186C273 186 264 150 294 150"/>
-            <path d="M80 150C110 150 101 222 131 222M243 222C273 222 264 150 294 150"/>
-          </g>
-          <g class="hw__pulse" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round">
-            <path pathLength="100" d="M80 150C110 150 101 78 131 78H243C273 78 264 150 294 150"/>
-            <path pathLength="100" d="M80 150C110 150 101 114 131 114H243C273 114 264 150 294 150"/>
-            <path pathLength="100" d="M80 150H294"/>
-            <path pathLength="100" d="M80 150C110 150 101 186 131 186H243C273 186 264 150 294 150"/>
-            <path pathLength="100" d="M80 150C110 150 101 222 131 222H243C273 222 264 150 294 150"/>
-          </g>
-          <g class="hw__chips" font-size="12" letter-spacing=".7" text-anchor="middle">
-            <g fill="#0c0e11" stroke="url(#pom-g)" stroke-opacity=".6" stroke-width="1">
-              <rect x="127" y="66" width="120" height="24" rx="12"/><rect x="127" y="102" width="120" height="24" rx="12"/><rect x="127" y="138" width="120" height="24" rx="12"/><rect x="127" y="174" width="120" height="24" rx="12"/><rect x="127" y="210" width="120" height="24" rx="12"/>
-            </g>
-            <g fill="#dfe3e8"><text x="187" y="82.2">STORY</text><text x="187" y="118.2">ILLUSTRATIONS</text><text x="187" y="154.2">VIDEO</text><text x="187" y="190.2">NARRATION</text><text x="187" y="226.2">MUSIC</text></g>
-          </g>
-          <g class="hw__ends" font-size="12.5" letter-spacing=".6" text-anchor="middle">
-            <rect x="10" y="124" width="70" height="52" rx="10" fill="#0d1014" stroke="#86a6cf" stroke-opacity=".85" filter="url(#pom-glow)"/>
-            <rect x="294" y="124" width="96" height="52" rx="10" fill="#120e0b" stroke="#e8955a" stroke-opacity=".85" filter="url(#pom-glow)"/>
-            <text x="45" y="146" fill="#b9cde6">ONE</text><text x="45" y="163" fill="#b9cde6">PROMPT</text>
-            <text x="342" y="146" fill="#f3c19b">ILLUSTRATED</text><text x="342" y="163" fill="#f3c19b">STORY</text>
-          </g>
-          </g>
-          </svg>
+          <img class="hw__img" src="assets/hw/plotomatic.webp?v=190c" width="900" height="675" alt="A scene Plot-o-matic generated for one of its stories: a long neon-lit hall ending in a glowing archway under a moon-like dome" loading="lazy" decoding="async">
           <span class="hw__y">2024</span>
         </div>
         <h3 class="hw__t">Plot-o-matic</h3>
-        <p class="hw__n">One prompt to an illustrated story, with video, narration and music. Won the NVIDIA × LlamaIndex Developer Contest.</p>
+        <p class="hw__n">One prompt to an illustrated story, with video, narration and music.</p>
         <p class="hw__links"><a class="src mono" href="https://youtu.be/bo-Xm-McIFc">Video<span aria-hidden="true"> ↗</span></a> <a class="src mono" href="https://github.com/mattwilliamson/Plotomatic">Code<span aria-hidden="true"> ↗</span></a></p>
       </li>
-      <li class="hw--big" style="--acc-hw: #72b5aa; --tb: .98; --tc: 1.22">
+      <li class="hw--big" style="--acc-hw: var(--acc); --tb: .98; --tc: 1.22">
         <div class="hw__fig">
           <img class="hw__img" src="assets/hw/deepdrive.webp?v=146p" width="900" height="675" alt="The first DeepDrive, a low four-wheeled rover with a glowing ring camera on its nose, a lidar and a Jetson computer on its deck" loading="lazy" decoding="async">
           <span class="hw__tone" aria-hidden="true"></span>
@@ -260,7 +205,7 @@
         <p class="hw__n">A home robot that puts AI to work. It sees with computer vision, listens with speech recognition, reasons with an LLM and talks back, and it finds its own way around the house. Rebuilt from scratch in 2026; the first version ran on ROS&nbsp;2.</p>
         <p class="hw__links"><a class="src mono" href="https://youtu.be/eJ63Tkpc5U0">Video, first version<span aria-hidden="true"> ↗</span></a> <a class="src mono" href="https://github.com/mattwilliamson/deepdrive">Code, first version<span aria-hidden="true"> ↗</span></a></p>
       </li>
-      <li style="--acc-hw: #c8a46e; --tb: 1.04; --tc: 1.34">
+      <li style="--acc-hw: var(--acc); --tb: 1.04; --tc: 1.34">
         <div class="hw__fig">
           <img class="hw__img" src="assets/hw/fennee.webp?v=146p" width="900" height="675" alt="Fennee, a 3D-printed four-legged robot dog in tan and black, standing on a table" loading="lazy" decoding="async">
           <span class="hw__tone" aria-hidden="true"></span>
@@ -270,7 +215,7 @@
         <p class="hw__n">A 3D-printed robot dog.</p>
         <a class="src mono" href="https://youtu.be/NxGy5EySv1w">Video<span aria-hidden="true"> ↗</span></a>
       </li>
-      <li style="--acc-hw: #86a6cf; --tb: 1.08; --tc: 1.06">
+      <li style="--acc-hw: var(--acc); --tb: 1.08; --tc: 1.06">
         <div class="hw__fig">
           <img class="hw__img" src="assets/hw/flight-board.webp?v=146p" width="900" height="675" alt="A small purple circuit board marked MultiWii 328 v1.1 with a gyro module, next to a ruler" loading="lazy" decoding="async">
           <span class="hw__tone" aria-hidden="true"></span>
@@ -280,7 +225,7 @@
         <p class="hw__n">A quadcopter flight-control board I designed, and sold on Tindie.</p>
         <a class="src mono" href="/archive/2012/07/25/custom-quadcopter-control-board/">Build notes</a>
       </li>
-      <li style="--acc-hw: #c98a62; --tb: 1.0; --tc: 1.2">
+      <li style="--acc-hw: var(--acc); --tb: 1.0; --tc: 1.2">
         <div class="hw__fig">
           <img class="hw__img" src="assets/hw/pocket-sentry.webp?v=167d" width="670" height="502" alt="A phone photo from Pocket Sentry: a lightning bolt striking over a wet driveway with two parked cars, caught by the app's motion detection" loading="lazy" decoding="async">
           <span class="hw__tone" aria-hidden="true"></span>
@@ -333,7 +278,6 @@
     <canvas class="scene scene--end" id="scene-end" aria-hidden="true"></canvas>
     <div class="end__copy">
       <img class="me" src="assets/matt-2026-12-07.webp?v=167a" width="480" height="480" alt="Matt Williamson" loading="lazy" decoding="async">
-      <p class="idx mono">Next</p>
       <h2 id="end-h">Let’s talk.</h2>
       <ul class="next">
         <li><a href="mailto:matt@aimatt.com"><span>matt@aimatt.com</span><span class="next__a" aria-hidden="true">→</span></a></li>

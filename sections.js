@@ -9,6 +9,8 @@
 // and when the tab is hidden, and draws one complete still for reduced motion / ?still.
 
 const STEEL = [134, 166, 207], TEAL = [114, 181, 170], BRASS = [200, 164, 110], COPPER = [232, 149, 90], CREAM = [243, 232, 214];
+// the flag color in the Pulse card: what marks a flagged stretch
+const FLAG = [214, 98, 62];  // rust: a warm alert that belongs to the page
 const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 const mixc = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -114,10 +116,10 @@ export function pulseViz(canvas, { still, phone }) {
 
     // the scan line: sound left of it hasn't been heard yet, sound right of it has
     let g = ctx.createLinearGradient(0, h * 0.12, 0, h * 0.88);
-    g.addColorStop(0, rgba(STEEL, 0)); g.addColorStop(0.5, rgba(STEEL, 0.38)); g.addColorStop(1, rgba(STEEL, 0));
+    g.addColorStop(0, rgba(FLAG, 0)); g.addColorStop(0.5, rgba(FLAG, 0.38)); g.addColorStop(1, rgba(FLAG, 0));
     ctx.fillStyle = g; ctx.fillRect(sx - 0.5, h * 0.12, 1, h * 0.76);
     g = ctx.createRadialGradient(sx, y0, 0, sx, y0, 34);
-    g.addColorStop(0, rgba(STEEL, 0.22)); g.addColorStop(1, rgba(STEEL, 0));
+    g.addColorStop(0, rgba(FLAG, 0.22)); g.addColorStop(1, rgba(FLAG, 0));
     ctx.fillStyle = g; ctx.fillRect(sx - 34, y0 - 34, 68, 68);
     // a hairline the voice rides on
     g = ctx.createLinearGradient(0, 0, w, 0);
@@ -161,10 +163,10 @@ export function pulseViz(canvas, { still, phone }) {
     for (const L of lit) {
       const fade = clamp((w - L.x0) / (w * 0.12), 0, 1);
       ctx.save(); ctx.beginPath(); ctx.rect(L.a, 0, L.x1 - L.a, h); ctx.clip();
-      stroke(mixc(STEEL, CREAM, 0.15), false, 1.15 * fade); ctx.restore();
+      stroke(mixc(FLAG, CREAM, 0.15), false, 1.15 * fade); ctx.restore();
       // bracket under the stretch, drawn as it crosses the line
       const yb = y0 + A + (phone ? 8 : 12), tk = phone ? 4 : 6;
-      ctx.strokeStyle = rgba(STEEL, 1);
+      ctx.strokeStyle = rgba(FLAG, 1);
       ctx.beginPath();
       if (L.full) ctx.moveTo(L.x0, yb - tk), ctx.lineTo(L.x0, yb); else ctx.moveTo(L.a, yb);
       ctx.lineTo(L.x1, yb); ctx.lineTo(L.x1, yb - tk);
@@ -177,7 +179,7 @@ export function pulseViz(canvas, { still, phone }) {
         ctx.globalAlpha = ta;
         ctx.font = `500 ${phone ? 9 : 10}px "Geist Mono", ui-monospace, monospace`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-        ctx.fillStyle = rgba(mixc(STEEL, CREAM, 0.25), 1);
+        ctx.fillStyle = rgba(mixc(FLAG, CREAM, 0.25), 1);
         ctx.fillText(LAB.split('').join(String.fromCharCode(8202)), (L.x0 + L.x1) / 2, yb + 6);
         ctx.globalCompositeOperation = 'lighter';
       }
@@ -256,13 +258,13 @@ export function relayViz(canvas, { still, phone }) {
     const tilt = 0.32, cy = Math.cos(tilt), sy = Math.sin(tilt);
     const y2 = y * cy - z * sy, z2 = y * sy + z * cy;
     const f = 1 / (3.4 + z2);
-    const k = Math.min(w, h * 1.6) * 1.15;
-    return [w / 2 + x * f * k, h * 0.56 + y2 * f * k, f * 3.4];
+    const k = Math.min(w, h * 1.6) * 1.5;
+    return [w / 2 + x * f * k, h * 0.5 + y2 * f * k, f * 3.4];
   };
   const step = (dt) => {
     t += dt; yaw += dt * 0.035;
     spawn -= dt;
-    if (spawn <= 0 && routes.length < 3) { newRoute(); spawn = 1.6 + R() * 1.4; }
+    if (spawn <= 0 && routes.length < 6) { newRoute(); spawn = 0.45 + R() * 0.5; }
     for (const r of routes) {
       r.s += dt * 1.9; // hops per second
       const k = Math.floor(r.s);
@@ -273,7 +275,7 @@ export function relayViz(canvas, { still, phone }) {
       } else nodes[r.path[r.path.length - 1]].lit = 1;
     }
     for (let i = routes.length - 1; i >= 0; i--) if (routes[i].s > routes[i].path.length + 0.5) routes.splice(i, 1);
-    for (const [k, v] of elit) { const nv = v - dt * 0.45; if (nv <= 0) elit.delete(k); else elit.set(k, nv); }
+    for (const [k, v] of elit) { const nv = v - dt * 0.3; if (nv <= 0) elit.delete(k); else elit.set(k, nv); }
     for (const n of nodes) n.lit = Math.max(0, n.lit - dt * 0.5);
   };
   const diamond = (ctx, x, y, r) => { ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath(); };
@@ -281,9 +283,18 @@ export function relayViz(canvas, { still, phone }) {
     const { ctx, w, h } = S;
     ctx.fillStyle = '#070706'; ctx.fillRect(0, 0, w, h);
     const P = nodes.map((n) => proj(n.p, w, h));
+    // three regions, each a faint pool of light
+    ctx.globalCompositeOperation = 'lighter';
+    for (const c of centers) {
+      const [cx, cy, cf] = proj(c, w, h), rr = Math.min(w, h) * 0.36 * cf;
+      const gg = ctx.createRadialGradient(cx, cy, 0, cx, cy, rr);
+      gg.addColorStop(0, rgba(BRASS, 0.07)); gg.addColorStop(1, rgba(BRASS, 0));
+      ctx.fillStyle = gg; ctx.fillRect(cx - rr, cy - rr, rr * 2, rr * 2);
+    }
+    ctx.globalCompositeOperation = 'source-over';
     // every link, very faint
     ctx.lineWidth = 0.7;
-    ctx.strokeStyle = rgba(CREAM, 0.07);
+    ctx.strokeStyle = rgba(CREAM, 0.12);
     ctx.beginPath();
     for (const [i, j] of edges) { ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[j][0], P[j][1]); }
     ctx.stroke();
@@ -291,15 +302,15 @@ export function relayViz(canvas, { still, phone }) {
     ctx.globalCompositeOperation = 'lighter';
     for (const [k, v] of elit) {
       const [i, j] = k.split('-').map(Number);
-      ctx.strokeStyle = rgba(BRASS, 0.5 * v); ctx.lineWidth = 1.1;
+      ctx.strokeStyle = rgba(mixc(BRASS, CREAM, 0.25), 0.8 * v); ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[j][0], P[j][1]); ctx.stroke();
     }
     // services: one point each
     nodes.forEach((n, i) => {
       const [x, y, f] = P[i];
-      const a = 0.22 + 0.3 * clamp(f - 0.8, 0, 1);
-      ctx.fillStyle = rgba(n.g === 1 ? mixc(CREAM, STEEL, 0.4) : CREAM, a);
-      ctx.fillRect(x - 0.8, y - 0.8, 1.6, 1.6);
+      const a = 0.38 + 0.4 * clamp(f - 0.8, 0, 1);
+      ctx.fillStyle = rgba(n.g === 1 ? mixc(CREAM, BRASS, 0.4) : CREAM, a);
+      ctx.fillRect(x - 1.1, y - 1.1, 2.2, 2.2);
       if (n.lit > 0.02) {
         ctx.strokeStyle = rgba(mixc(BRASS, CREAM, 0.3), 0.7 * n.lit); ctx.lineWidth = 0.9;
         diamond(ctx, x, y, 3 + 2 * f); ctx.stroke();
@@ -312,9 +323,9 @@ export function relayViz(canvas, { still, phone }) {
       const a = P[r.path[k]], b = P[r.path[k + 1]];
       const e = f * f * (3 - 2 * f);
       const x = a[0] + (b[0] - a[0]) * e, y = a[1] + (b[1] - a[1]) * e;
-      const g = ctx.createRadialGradient(x, y, 0, x, y, 10);
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 14);
       g.addColorStop(0, rgba(mixc(r.hue, CREAM, 0.5), 0.9)); g.addColorStop(0.3, rgba(r.hue, 0.35)); g.addColorStop(1, rgba(r.hue, 0));
-      ctx.fillStyle = g; ctx.fillRect(x - 10, y - 10, 20, 20);
+      ctx.fillStyle = g; ctx.fillRect(x - 14, y - 14, 28, 28);
     }
     ctx.globalCompositeOperation = 'source-over';
   };
@@ -341,7 +352,7 @@ export function trail(tl, { still }) {
   const STR = 34;
   const strands = Array.from({ length: STR }, () => ({
     o: (R() * 2 - 1), f: 0.006 + R() * 0.012, ph: R() * 6.28, w: 0.35 + R() * 0.5,
-    c: R() < 0.16 ? COPPER : R() < 0.3 ? BRASS : R() < 0.4 ? STEEL : CREAM, a: 0.16 + R() * 0.22,
+    c: R() < 0.16 ? COPPER : R() < 0.3 ? BRASS : R() < 0.4 ? CREAM : CREAM, a: 0.16 + R() * 0.22,
   }));
   let vertical = false, len = 1, marks = [], prog = still ? 1 : 0, shown = -1;
   const measure = () => {
@@ -411,7 +422,7 @@ export function beam(stack, { still }) {
   stack.prepend(canvas);
   const S = surface(canvas);
   const rows = [...stack.children].filter((el) => el.tagName === 'LI');
-  const BANDS = [STEEL, TEAL, BRASS, COPPER];
+  const BANDS = [BRASS, COPPER, CREAM, BRASS];
   let B = [], prog = still ? 1 : 0;
   // the beam passes through the gap between each row's label and its note
   const measure = () => {

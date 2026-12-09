@@ -2,7 +2,7 @@
 // 110 · Quiet glass. No dependencies: one shader (glass.js) used four times,
 // plus a handful of small interactions.
 import { makeGlass as makeHero } from './hero-glass.js?v=167a';   // 165: 159's quiet-embedding hero
-import { pulseViz, relayViz, trail, beam, traces } from './sections.js?v=167x';
+import { pulseViz, relayViz, trail, beam, traces } from './sections.js?v=190a';
 
 const STILL = document.documentElement.classList.contains('still');
 const PHONE = matchMedia('(max-width: 860px)').matches;
@@ -143,7 +143,7 @@ const rowsEl = [...stack.children];
 let hovering = false;
 const light = (li) => { rowsEl.forEach((r) => r.classList.toggle('is-on', r === li)); stack.classList.toggle('is-hover', !!li); };
 rowsEl.forEach((li) => li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; light(li); } }));
-stack.addEventListener('pointerleave', () => { hovering = false; scanStack(); });
+stack.addEventListener('pointerleave', () => { hovering = false; light(null); });
 function scanStack() {
   if (hovering || STILL) return;
   const sr = stack.getBoundingClientRect();
@@ -153,11 +153,9 @@ function scanStack() {
   for (const r of rowsEl) { const b = r.getBoundingClientRect(); const d = Math.abs((b.top + b.bottom) / 2 - mid); if (d < bd) { bd = d; best = r; } }
   light(sr.top < mid && sr.bottom > mid ? best : null);
 }
-addEventListener('scroll', scanStack, { passive: true });
 
 // 154: one favorite per section, each quieter than its source
 try { trail(tl, { still: STILL, phone: PHONE }); } catch (e) { console.warn(e); }
-try { beam(stack, { still: STILL }); } catch (e) { console.warn(e); }
 try { traces(document.getElementById('hardware'), document.querySelector('.hw__list'), { still: STILL }); } catch (e) { console.warn(e); }
 
 /* ------------------------------------------------------------------ */
@@ -183,7 +181,7 @@ if (false) {
 {
   const stageEl = document.querySelector('.play__stage');
   let ribbonP = null;
-  const loadRibbon = () => ribbonP || (ribbonP = import('./instrument.min.js?v=146b').catch((e) => { console.warn(e); document.documentElement.classList.add('no-ribbon'); ribbonP = null; }));
+  const loadRibbon = () => ribbonP || (ribbonP = import('./instrument.min.js?v=184b').catch((e) => { console.warn(e); document.documentElement.classList.add('no-ribbon'); ribbonP = null; }));
   if (stageEl) {
     new IntersectionObserver(([e]) => { if (e.isIntersecting) loadRibbon(); }, { rootMargin: '150% 0px 150% 0px' }).observe(stageEl);
     stageEl.addEventListener('focusin', loadRibbon);
