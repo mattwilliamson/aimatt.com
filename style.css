@@ -665,5 +665,7 @@ span.src a:hover { color: var(--acc); border-color: var(--acc); }
 .mark { border: 0; border-radius: 10px; width: 44px; height: 44px; margin-left: -5px; }
 .mark svg { width: 40px; height: 40px; display: block; }
 .moving .mark svg path { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: logo-draw 1.6s cubic-bezier(.6, 0, .2, 1) .3s forwards; }
-.moving .mark svg path:first-child { animation-duration: .9s; }
 @keyframes logo-draw { to { stroke-dashoffset: 0; } }
+
+/* 167z: draw the card's hairline above the figure so the figure doesn't hide it */
+.card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); pointer-events: none; z-index: 2; }

@@ -2,7 +2,7 @@
 // 110 · Quiet glass. No dependencies: one shader (glass.js) used four times,
 // plus a handful of small interactions.
 import { makeGlass as makeHero } from './hero-glass.js?v=167a';   // 165: 159's quiet-embedding hero
-import { pulseViz, relayViz, trail, beam, traces } from './sections.js?v=167t';
+import { pulseViz, relayViz, trail, beam, traces } from './sections.js?v=167x';
 
 const STILL = document.documentElement.classList.contains('still');
 const PHONE = matchMedia('(max-width: 860px)').matches;
