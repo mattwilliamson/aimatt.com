@@ -77,11 +77,11 @@ export function pulseViz(canvas, { still, phone }) {
       spec[i] = clamp(noise + amp * env * (0.25 + 0.75 * comb) * 1.25, 0, 1);
     }
   };
-  // dark -> steel blue -> sea teal -> brass, muted
+  // dark -> warm umber -> brass -> cream, muted, to sit with the warm cards around it
+  const DARK = [8, 8, 7], UMBER = mixc(DARK, BRASS, 0.42);
   const cmap = (v) => {
     v = clamp(v, 0, 1);
-    const c = v < 0.35 ? mixc([8, 9, 11], STEEL, v / 0.35 * 0.55) : v < 0.7 ? mixc(mixc([8, 9, 11], STEEL, 0.55), TEAL, (v - 0.35) / 0.35) : mixc(TEAL, BRASS, (v - 0.7) / 0.3);
-    return c;
+    return v < 0.4 ? mixc(DARK, UMBER, v / 0.4) : v < 0.75 ? mixc(UMBER, BRASS, (v - 0.4) / 0.35) : mixc(BRASS, CREAM, (v - 0.75) / 0.25 * 0.6);
   };
   const pushRow = () => {
     voice(t);
@@ -101,7 +101,7 @@ export function pulseViz(canvas, { still, phone }) {
     // the waterfall, faded at its edges and toward the bottom
     const y0 = h * MID + 6;
     ctx.save();
-    ctx.globalAlpha = 0.85;
+    ctx.globalAlpha = 0.7;
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(wf, x0, y0, sw, h - y0);
     ctx.restore();
@@ -123,13 +123,13 @@ export function pulseViz(canvas, { still, phone }) {
     for (const p of pts) ctx.lineTo(p[0], p[1]);
     ctx.lineTo(pts[pts.length - 1][0], base); ctx.closePath();
     g = ctx.createLinearGradient(0, top, 0, base);
-    g.addColorStop(0, rgba(TEAL, 0.16)); g.addColorStop(1, rgba(STEEL, 0.02));
+    g.addColorStop(0, rgba(BRASS, 0.12)); g.addColorStop(1, rgba(BRASS, 0.01));
     ctx.fillStyle = g; ctx.fill();
     ctx.beginPath();
     pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
     ctx.lineJoin = 'round';
-    ctx.shadowColor = rgba(TEAL, 0.5); ctx.shadowBlur = 8;
-    ctx.strokeStyle = rgba(mixc(TEAL, CREAM, 0.35), 0.75); ctx.lineWidth = 1.1; ctx.stroke();
+    ctx.shadowColor = rgba(BRASS, 0.35); ctx.shadowBlur = 6;
+    ctx.strokeStyle = rgba(mixc(BRASS, CREAM, 0.5), 0.6); ctx.lineWidth = 1.1; ctx.stroke();
     ctx.shadowBlur = 0;
     // a hairline under the spectrum, like a quiet horizon
     g = ctx.createLinearGradient(x0, 0, x1, 0);
