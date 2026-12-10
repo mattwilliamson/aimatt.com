@@ -1,0 +1,15 @@
+{
+  "name": "Matt Williamson · Principal Software Engineer",
+  "short_name": "Matt Williamson",
+  "description": "I build the always-on, real-time systems that run AI at massive scale.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#070706",
+  "theme_color": "#070706",
+  "icons": [
+    { "src": "/assets/logo/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/logo/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/logo/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
