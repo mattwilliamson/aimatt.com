@@ -37,6 +37,25 @@
 })();
 </script>
 <script type="module" src="main.js?v=190a"></script>
+<script>
+// Google Analytics, on the live site only, so local previews are not counted.
+(function () {
+  if (!/^(www\.)?aimatt\.com$/.test(location.hostname)) return;
+  var id = 'G-F3WZB4RBTG';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', id);
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.appendChild(s);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="matt-williamson-resume.pdf"]');
+    if (a) gtag('event', 'resume_click', { link_location: a.closest('header') ? 'top_bar' : 'closing_section' });
+  });
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
